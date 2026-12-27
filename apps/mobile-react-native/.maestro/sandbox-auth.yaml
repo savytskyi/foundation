@@ -1,0 +1,21 @@
+appId: com.foundation.reactnative.dev
+---
+- launchApp
+- tapOn: "Sign in with email or phone"
+- tapOn:
+    id: "auth-email"
+- inputText: "customer@example.com"
+- tapOn:
+    id: "auth-password"
+- inputText: "sandbox-password"
+- hideKeyboard
+- tapOn:
+    id: "auth-submit"
+- assertVisible: "Welcome, Customer"
+- tapOn: "Settings"
+- assertVisible: "View profile"
+- tapOn: "Frequently asked questions"
+- assertVisible: "Frequently asked questions"
+- back
+- tapOn: "View profile"
+- assertVisible: "Customer"

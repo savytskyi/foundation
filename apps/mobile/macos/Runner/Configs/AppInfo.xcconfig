@@ -1,0 +1,20 @@
+// Settings of the macOS app. Your own values go into AppInfo.local.xcconfig
+// next to this file, which git ignores and which wins over this one.
+// See docs/IOS.md.
+
+// The application's name. By default this is also the title of the Flutter window.
+PRODUCT_NAME = flutter_app
+
+// The application's bundle identifier
+PRODUCT_BUNDLE_IDENTIFIER = com.example.saas
+
+// The copyright displayed in application information
+PRODUCT_COPYRIGHT = Copyright (c) 2026 mova.io d.o.o.
+
+APP_DEVELOPMENT_TEAM =
+APP_LINK_HOST = app.example.com
+DEEP_LINK_SCHEME = template.deeplink
+GOOGLE_APPLE_CLIENT_ID = not-configured
+GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.not-configured
+
+#include? "AppInfo.local.xcconfig"

@@ -1,0 +1,55 @@
+---
+import { contact } from "../lib/content";
+---
+
+<form
+  method="POST"
+  action="/api/contact"
+  class="space-y-4"
+  data-contact-form
+  data-success-url={contact.form.successRedirect}
+  data-failure-message={contact.form.messages.failure}
+>
+  <input type="hidden" name="redirectTo" value={contact.form.successRedirect} />
+  <input type="text" name="company" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+  <input type="hidden" name="attribution" value="" data-attribution />
+  <label class="block space-y-1">
+    <span class="text-sm font-medium text-slate-700">{contact.form.nameLabel}</span>
+    <input name="name" autocomplete="name" maxlength="120" required class="form-control rounded-xl" />
+  </label>
+  <label class="block space-y-1">
+    <span class="text-sm font-medium text-slate-700">{contact.form.emailLabel}</span>
+    <input name="email" type="email" autocomplete="email" maxlength="320" required class="form-control rounded-xl" />
+  </label>
+  <label class="block space-y-1">
+    <span class="text-sm font-medium text-slate-700">{contact.form.messageLabel}</span>
+    <textarea name="message" rows={5} maxlength={5000} required class="form-control rounded-xl"></textarea>
+  </label>
+  <p class="hidden rounded-2xl bg-rose-50 px-4 py-3 text-sm text-rose-700" data-form-error role="alert"></p>
+  <button
+    type="submit"
+    class="action-button action-button--accent action-button--compact"
+    data-idle-label={contact.form.submitText}
+    data-loading-label={contact.form.sendingLabel}
+  >
+    {contact.form.submitText}
+  </button>
+</form>
+
+<script>
+  import { track } from "../lib/analytics/events";
+  import { enhanceLeadForm } from "../lib/leadFormClient";
+  import { rememberSubmittedForm } from "../lib/submittedForm";
+
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+
+  if (form) {
+    enhanceLeadForm(form, {
+      onSuccess: () => {
+        rememberSubmittedForm("contact_form");
+        window.location.assign(form.dataset.successUrl ?? "/thank-you");
+      },
+      onFailure: () => track("form_failed", { form: "contact_form" }),
+    });
+  }
+</script>

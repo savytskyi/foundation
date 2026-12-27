@@ -1,0 +1,53 @@
+---
+interface Props {
+  badgeLabel?: string;
+  title: string;
+  description: string;
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const { badgeLabel, title, description, primaryLabel, primaryHref, secondaryLabel, secondaryHref } = Astro.props;
+---
+
+<section
+  class="section-space"
+  data-track-view="final_cta"
+>
+  <div class="container-shell">
+    <div class="cta-glow rounded-[2.3rem] p-8 text-white sm:p-11">
+      <div class="grid gap-7 lg:grid-cols-[1.7fr_1fr] lg:items-end">
+        <div class="space-y-4">
+          {badgeLabel && <span class="card-badge card-badge--dark">{badgeLabel}</span>}
+          <h2 class="title-bubble max-w-2xl text-4xl leading-[1.02] tracking-[-0.02em] sm:text-5xl">{title}</h2>
+          <p class="max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">{description}</p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
+          <a
+            href={primaryHref}
+            class="action-button action-button--light action-button--compact text-center"
+            data-track="cta_clicked"
+            data-track-location="final_cta_primary"
+          >
+            {primaryLabel}
+          </a>
+          {
+            secondaryLabel &&
+              secondaryHref && (
+                <a
+                  href={secondaryHref}
+                  class="action-button action-button--ghost action-button--compact text-center"
+                  data-track="cta_clicked"
+                  data-track-location="final_cta_secondary"
+                >
+                  {secondaryLabel}
+                </a>
+              )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

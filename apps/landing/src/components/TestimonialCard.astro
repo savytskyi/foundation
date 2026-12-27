@@ -1,0 +1,28 @@
+---
+import ContentImage from "./ContentImage.astro";
+
+interface Props {
+  badgeLabel: string;
+  name: string;
+  role: string;
+  quote: string;
+  image: string;
+  imageAlt: string;
+}
+
+const { badgeLabel, name, role, quote, image, imageAlt } = Astro.props;
+---
+
+<figure class="surface-card editorial-card flex h-full flex-col justify-between p-6 sm:p-7">
+  <div>
+    <span class="card-badge">{badgeLabel}</span>
+    <blockquote class="mt-6 text-lg leading-relaxed text-slate-900 sm:text-xl"><p>"{quote}"</p></blockquote>
+  </div>
+  <figcaption class="mt-8 flex items-center gap-3">
+    <ContentImage name={image} alt={imageAlt} sizes="48px" class="h-12 w-12 rounded-[1rem] object-cover" />
+    <div>
+      <p class="text-sm font-semibold text-slate-900">{name}</p>
+      <p class="text-xs font-medium uppercase tracking-[0.12em] text-slate-700">{role}</p>
+    </div>
+  </figcaption>
+</figure>

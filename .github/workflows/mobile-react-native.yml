@@ -1,0 +1,126 @@
+name: React Native
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "apps/mobile-react-native/**"
+      - "apps/api/**"
+      - "packages/contracts/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/mobile-react-native.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/mobile-react-native/**"
+      - "apps/api/**"
+      - "packages/contracts/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/mobile-react-native.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci -w apps/mobile-react-native -w apps/api -w packages/contracts
+      - run: npm run lint -w apps/mobile-react-native
+      - run: npm run format:check -w apps/mobile-react-native
+      - run: npm run typecheck -w apps/mobile-react-native
+      - run: npm run coverage -w apps/mobile-react-native
+      - run: npm run test:db
+      - run: npm run db:generate -w apps/api
+      - name: Run against the Foundation sandbox
+        env:
+          FOUNDATION_SANDBOX_URL: http://127.0.0.1:3317
+          FOUNDATION_CHAT_SANDBOX_URL: http://127.0.0.1:3317
+          FOUNDATION_BILLING_SANDBOX: "1"
+          CHAT_DEFAULT_RECIPIENT_ID: 8071ba80-a42a-4bbb-ac0a-b11cc88ddaa7
+          PORT: "3317"
+          CALL_RING_TIMEOUT_SECONDS: "5"
+          CALL_TIMEOUT_CHECK_INTERVAL_MS: "250"
+        run: |
+          npm run sandbox -w apps/api > "$RUNNER_TEMP/rn-api.log" 2>&1 &
+          sandbox_pid=$!
+          trap 'kill "$sandbox_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..60}; do
+            if curl --fail --silent "$FOUNDATION_SANDBOX_URL/health" >/dev/null; then
+              npm exec -w apps/api -- tsx ../mobile-react-native/test/seed-sandbox.cjs
+              FOUNDATION_SANDBOX_MAIL_LOG="$RUNNER_TEMP/rn-api.log" npm run test:backend -w apps/mobile-react-native
+              exit
+            fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/rn-api.log"
+          exit 1
+
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: ios
+            runner: macos-latest
+          - platform: android
+            runner: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 50
+    defaults:
+      run:
+        working-directory: apps/mobile-react-native
+    env:
+      CI: "1"
+      APP_VARIANT: production
+      IOS_BUNDLE_IDENTIFIER: org.example.foundation
+      ANDROID_PACKAGE: org.example.foundation
+      API_BASE_URL: https://api.example.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v4
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: npm ci -w apps/mobile-react-native -w packages/contracts
+        working-directory: .
+      - uses: ruby/setup-ruby@v1
+        if: matrix.platform == 'ios'
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: apps/mobile-react-native
+      - run: npx --no-install expo prebuild --no-install --platform ${{ matrix.platform }}
+      - name: Export production JavaScript
+        run: npx --no-install expo export --platform ${{ matrix.platform }} --output-dir "$RUNNER_TEMP/expo-export"
+      - name: Compile Android
+        if: matrix.platform == 'android'
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          cd android
+          ./gradlew --no-daemon :app:assembleRelease
+      - name: Compile iOS
+        if: matrix.platform == 'ios'
+        run: |
+          cd ios
+          bundle exec pod install
+          xcodebuild -workspace Foundation.xcworkspace -scheme Foundation \
+            -configuration Release -destination 'generic/platform=iOS Simulator' \
+            IPHONEOS_DEPLOYMENT_TARGET=15.1 CODE_SIGNING_ALLOWED=NO build

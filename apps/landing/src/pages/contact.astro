@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { contact, site } from "../lib/content";
+import { canReceiveLeads } from "../lib/leads/config";
+
+// Edit the texts in src/content/contact.json and the email address in src/content/site.json.
+// Without a place to send messages the page shows the email address instead of the form.
+const showContactForm = contact.form.enabled && canReceiveLeads();
+---
+
+<BaseLayout {...contact.seo}>
+  <section class="section-space">
+    <div class="container-shell grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+      <div class="space-y-6">
+        <SectionHeading level="h1" title={contact.title} description={contact.description} />
+        <a
+          href={`mailto:${site.company.email}`}
+          class="inline-flex text-sm font-semibold text-primary hover:underline"
+          data-track="cta_clicked"
+          data-track-location="contact_email"
+        >
+          {site.company.email}
+        </a>
+        <div class="space-y-3">
+          {contact.details.map((item) => (
+            <div class="surface-card rounded-2xl p-4">
+              <p class="text-xs font-semibold uppercase tracking-[0.1em] text-slate-600">{item.label}</p>
+              <p class="mt-1 text-sm text-slate-700">{item.value}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="surface-card rounded-3xl p-6 sm:p-8">
+        {
+          showContactForm ? (
+            <ContactForm />
+          ) : (
+            <p class="text-sm text-slate-600">{contact.form.disabledText}</p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

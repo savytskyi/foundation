@@ -1,0 +1,73 @@
+{
+  "seo": {
+    "title": "Pricing",
+    "description": "Plans and prices.",
+    "canonicalPath": "/pricing"
+  },
+  "eyebrow": "Pricing",
+  "title": "Choose a plan",
+  "description": "Create an account to subscribe. You can cancel in the app.",
+  "featuredLabel": "Best value",
+  "intervalLabels": {
+    "MONTH": "per month",
+    "YEAR": "per year",
+    "ONE_TIME": "one-time"
+  },
+  "plans": [
+    {
+      "name": "Monthly",
+      "price": "$9.99",
+      "priceNote": "per month",
+      "description": "Premium features with monthly billing.",
+      "features": [
+        "Placeholder feature one",
+        "Placeholder feature two",
+        "Placeholder feature three"
+      ],
+      "ctaLabel": "Choose Monthly",
+      "planId": "sub.monthly",
+      "fixedPrice": {
+        "amountMinor": 999,
+        "currency": "USD",
+        "interval": "MONTH"
+      }
+    },
+    {
+      "name": "Annual",
+      "price": "$99.99",
+      "priceNote": "per year",
+      "description": "Premium features with yearly billing.",
+      "features": [
+        "Placeholder feature one",
+        "Placeholder feature two",
+        "Placeholder feature three"
+      ],
+      "ctaLabel": "Choose Annual",
+      "planId": "sub.annual",
+      "isFeatured": true,
+      "fixedPrice": {
+        "amountMinor": 9999,
+        "currency": "USD",
+        "interval": "YEAR"
+      }
+    },
+    {
+      "name": "Premium Pack",
+      "price": "$9.99",
+      "priceNote": "one-time",
+      "description": "Unlock premium features with a single payment.",
+      "features": [
+        "Placeholder feature one",
+        "Placeholder feature two"
+      ],
+      "ctaLabel": "Get Premium Pack",
+      "productId": "premium_package",
+      "fixedPrice": {
+        "amountMinor": 999,
+        "currency": "USD",
+        "interval": "ONE_TIME"
+      }
+    }
+  ],
+  "note": "The final price, including any tax, is shown in the app before you pay."
+}

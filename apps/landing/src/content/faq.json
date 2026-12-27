@@ -1,0 +1,42 @@
+{
+  "seo": {
+    "title": "FAQ",
+    "description": "Answers to common questions.",
+    "canonicalPath": "/faq"
+  },
+  "title": "Frequently asked questions",
+  "description": "Placeholder questions. Replace them with the ones your customers ask.",
+  "accordionOpenLabel": "Open",
+  "accordionCloseLabel": "Close",
+  "items": [
+    {
+      "question": "How do I sign up?",
+      "answer": "Create an account in the app, then choose a plan there."
+    },
+    {
+      "question": "Where do I pay?",
+      "answer": "Payment happens in the app after you sign in. This website never asks for card details."
+    },
+    {
+      "question": "Can I cancel?",
+      "answer": "Yes. Subscriptions are managed on the billing page of the app."
+    },
+    {
+      "question": "How do I delete my account?",
+      "answer": "Delete it in the app settings, or follow the steps on the data deletion page."
+    },
+    {
+      "question": "How do I contact you?",
+      "answer": "Use the contact page. We read every message."
+    }
+  ],
+  "cta": {
+    "title": "Still have questions?",
+    "description": "Write to us and we will help.",
+    "label": "Contact us",
+    "href": "/contact",
+    "secondaryLabel": "View pricing",
+    "secondaryHref": "/pricing",
+    "badgeLabel": "Contact"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@saas-template/integration-tests",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Business journeys across the API, web, admin, landing and mobile templates",
+  "type": "commonjs",
+  "engines": {
+    "node": "24"
+  },
+  "scripts": {
+    "test": "npm run check:contracts && npm run check:independence && npm run test:apps && npm run test:mobile",
+    "check:contracts": "node scripts/check-contracts.mjs",
+    "check:independence": "node scripts/check-independence.mjs",
+    "test:apps": "playwright test",
+    "test:mobile": "node scripts/run-mobile.mjs",
+    "test:production": "node scripts/run-production.mjs",
+    "backend": "node scripts/start-backend.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

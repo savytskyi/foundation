@@ -1,0 +1,317 @@
+{
+  "privacy": {
+    "lastUpdatedLabel": "Last updated",
+    "seo": {
+      "title": "Privacy Policy",
+      "description": "How this service collects, uses, shares, and protects personal information.",
+      "canonicalPath": "/privacy-policy"
+    },
+    "title": "Privacy Policy",
+    "lastUpdated": "Set this date when you publish",
+    "sections": [
+      {
+        "heading": "Placeholder Text",
+        "paragraphs": [
+          "This page is template text and not legal advice. Replace it with text that a lawyer has checked for your product, your providers and your countries, and then remove this section."
+        ]
+      },
+      {
+        "heading": "Scope",
+        "paragraphs": [
+          "This Privacy Policy explains how {{companyName}} (\"we\", \"us\", and \"our\") collects, uses, discloses, and protects personal information when you access or use {{siteName}}, our websites, mobile apps, desktop apps, APIs, checkout flows, and related services (collectively, the \"Services\")."
+        ]
+      },
+      {
+        "heading": "Information We Collect",
+        "paragraphs": [
+          "The information we collect depends on which features you use, what you choose to provide, and which integrations are enabled for {{siteName}}."
+        ],
+        "items": [
+          "Account and identity data, such as your name, email address, phone number, login credentials, profile details, and identifiers returned by social sign-in providers.",
+          "Transaction and subscription data, such as plan selections, checkout session details, receipt status, renewal status, billing country, and payment metadata provided by processors or app stores.",
+          "Content and communications, such as messages, profile updates, support requests, contact-form submissions, waitlist or email-capture entries, chat content, and files or media you submit through the Services.",
+          "Device, diagnostic, and usage data, such as IP address, browser type, operating system, app version, device identifiers, referral URLs, attribution parameters, pages or screens viewed, interactions, and crash or error logs.",
+          "Preferences and consent records, such as marketing choices, analytics consent, cookie settings, language or region preferences, and saved session settings."
+        ]
+      },
+      {
+        "heading": "Information From Third Parties",
+        "paragraphs": [
+          "We may receive information from third parties when you sign in through social-login providers, purchase through a payment processor or app store, interact with marketing campaigns, or use third-party integrations connected to the Services.",
+          "Depending on the project configuration, these third parties may include payment processors, app marketplaces, identity providers, analytics vendors, advertising partners, cloud hosting providers, email delivery providers, telecommunications providers, messaging vendors, or customer-support tools."
+        ]
+      },
+      {
+        "heading": "How We Use Information",
+        "paragraphs": [
+          "We use personal information to operate, secure, maintain, support, improve, and market the Services, and to meet legal and contractual obligations.",
+          "Where required by law, we rely on one or more recognized legal bases, including performance of a contract, your consent, our legitimate interests, and compliance with legal obligations."
+        ],
+        "items": [
+          "Provide authentication, account management, profile features, purchases, subscriptions, support, chat, call, and other core product functionality.",
+          "Process transactions, verify payments, prevent fraud, enforce plan limits, and maintain billing and purchase records.",
+          "Respond to inquiries, send service notices, security alerts, receipts, product updates, and customer-support communications.",
+          "Measure usage, analyze funnels, troubleshoot bugs, monitor performance, and improve product reliability and user experience.",
+          "Personalize content, remember settings, and, where permitted, run marketing attribution, remarketing, or campaign measurement.",
+          "Comply with law, enforce our terms, protect rights and safety, and investigate misuse of the Services."
+        ]
+      },
+      {
+        "heading": "Cookies, Local Storage, Analytics, and Advertising",
+        "paragraphs": [
+          "We and our service providers may use cookies, SDKs, pixels, local storage, and similar technologies to keep the Services running, remember your settings, understand usage, and measure marketing performance.",
+          "Some analytics, session-replay, and advertising technologies are only activated after you provide the required consent. You can manage available cookie and privacy preferences through the consent controls provided in the Services.",
+          "We do not sell personal information for money. Depending on your jurisdiction and which integrations are enabled, sharing identifiers and usage data with analytics or advertising partners may be considered \"sharing\" or targeted advertising under applicable law."
+        ],
+        "items": [
+          "Essential technologies used to authenticate users, prevent abuse, secure sessions, process forms, and maintain core functionality.",
+          "Analytics technologies used to measure traffic, page or screen views, conversions, feature usage, attribution, and product performance.",
+          "Marketing technologies used, with consent where required, to attribute campaigns, build audiences, and measure ads on platforms such as Meta, Google, LinkedIn, or similar providers."
+        ]
+      },
+      {
+        "heading": "How We Share Information",
+        "paragraphs": [
+          "We may disclose personal information to the following categories of recipients when reasonably necessary to operate the Services and our business."
+        ],
+        "items": [
+          "Service providers and contractors that help us with hosting, infrastructure, analytics, authentication, payments, billing, email delivery, messaging, customer support, crash reporting, security, or other operational functions.",
+          "Advertising, analytics, and attribution partners when those tools are enabled and used in accordance with your consent choices and applicable law.",
+          "Business counterparties, affiliates, or professional advisors involved in financing, audits, insurance, legal compliance, or corporate transactions.",
+          "Government authorities, regulators, courts, or law enforcement when we believe disclosure is required by law or necessary to protect rights, safety, or the integrity of the Services.",
+          "A successor or acquirer if we are involved in a merger, acquisition, financing, reorganization, bankruptcy, asset sale, or similar transaction."
+        ]
+      },
+      {
+        "heading": "Payments, App Stores, and Third-Party Platforms",
+        "paragraphs": [
+          "Payments may be processed by third-party providers such as card processors, digital-wallet providers, or app stores. We generally do not store full payment-card numbers. Instead, we typically receive limited transaction details, such as payment status, subscription status, billing metadata, and receipt identifiers.",
+          "If you use social sign-in, app-store purchases, push notifications, analytics, or other connected third-party services, your information may also be processed under those providers' own terms and privacy notices. We encourage you to review those materials directly."
+        ]
+      },
+      {
+        "heading": "Retention",
+        "paragraphs": [
+          "We retain personal information for as long as reasonably necessary for the purposes described in this Privacy Policy, including to provide the Services, maintain legitimate business records, resolve disputes, enforce agreements, and comply with legal obligations.",
+          "Retention periods vary based on the type of information, the sensitivity of the data, the feature involved, user account status, contractual commitments, and legal requirements. We may also retain aggregated or de-identified information for analytics, security, or product-improvement purposes."
+        ]
+      },
+      {
+        "heading": "International Transfers",
+        "paragraphs": [
+          "The Services may be operated from and hosted in multiple countries. Your personal information may be transferred to, stored in, or accessed from jurisdictions other than your own, including jurisdictions that may not provide the same level of legal protection.",
+          "Where required, we take reasonable steps intended to support lawful transfer mechanisms and protect personal information during international processing."
+        ]
+      },
+      {
+        "heading": "Security",
+        "paragraphs": [
+          "We use reasonable administrative, technical, and organizational measures intended to protect personal information. However, no internet or software system is completely secure, and we cannot guarantee absolute security, uninterrupted availability, or that information will never be accessed, disclosed, altered, or destroyed without authorization.",
+          "You are responsible for safeguarding your credentials, devices, and backups, and for using the Services in an appropriately secure manner for your own risk profile and compliance needs."
+        ]
+      },
+      {
+        "heading": "Your Rights and Choices",
+        "paragraphs": [
+          "Depending on where you live, you may have legal rights regarding your personal information. These rights are not absolute and may be subject to identity verification, exemptions, and other limits permitted by law."
+        ],
+        "items": [
+          "Access, correct, update, or delete certain personal information.",
+          "Object to or restrict certain processing activities.",
+          "Withdraw consent for optional processing where consent is the legal basis.",
+          "Opt out of marketing emails by using the unsubscribe mechanism in those communications.",
+          "Manage cookie, analytics, and marketing preferences through available consent settings.",
+          "Request a copy of certain personal information in a portable format, where applicable.",
+          "Lodge a complaint with a supervisory authority if you believe your rights have been violated."
+        ]
+      },
+      {
+        "heading": "Children's Privacy",
+        "paragraphs": [
+          "The Services are not directed to children under the age at which personal-data processing requires parental consent in the relevant jurisdiction, and we do not knowingly collect personal information from children in violation of applicable law.",
+          "If you believe a child has provided personal information to us unlawfully, contact us and we will take appropriate steps to review and address the situation."
+        ]
+      },
+      {
+        "heading": "Changes to This Privacy Policy",
+        "paragraphs": [
+          "We may update this Privacy Policy from time to time to reflect changes in the Services, applicable law, our practices, or third-party integrations. The updated version becomes effective when posted unless a later effective date is stated.",
+          "Your continued use of the Services after an update takes effect means you acknowledge the revised Privacy Policy to the extent permitted by law."
+        ]
+      },
+      {
+        "heading": "Contact Us",
+        "paragraphs": [
+          "If you have questions about this Privacy Policy or want to exercise applicable privacy rights, contact us at {{contactEmail}}.",
+          "Mail and jurisdiction-specific requests should include enough detail for us to understand your relationship with the Services and the nature of your request."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "lastUpdatedLabel": "Last updated",
+    "seo": {
+      "title": "Terms of Service",
+      "description": "Terms governing access to and use of this service, website, apps, and related features.",
+      "canonicalPath": "/terms-of-service"
+    },
+    "title": "Terms of Service",
+    "lastUpdated": "Set this date when you publish",
+    "sections": [
+      {
+        "heading": "Placeholder Text",
+        "paragraphs": [
+          "This page is template text and not legal advice. Replace it with text that a lawyer has checked for your product, your providers and your countries, and then remove this section."
+        ]
+      },
+      {
+        "heading": "Scope and Acceptance",
+        "paragraphs": [
+          "These Terms of Service (\"Terms\") govern your access to and use of {{siteName}}, including our websites, apps, APIs, subscriptions, purchases, communications, and related services (collectively, the \"Services\"). By accessing or using the Services, you agree to these Terms.",
+          "If you use the Services on behalf of a company, organization, or other entity, you represent that you have authority to bind that entity to these Terms, and \"you\" includes both you and that entity."
+        ]
+      },
+      {
+        "heading": "Eligibility and Accounts",
+        "paragraphs": [
+          "You must be legally capable of entering into a binding agreement to use the Services. You may use the Services only in compliance with applicable law and these Terms.",
+          "You are responsible for providing accurate information, keeping account credentials confidential, controlling access to your devices, and all activity that occurs under your account, whether or not authorized by you.",
+          "We may refuse registration, require additional verification, or suspend access if we believe an account is fraudulent, insecure, abusive, or otherwise creates risk for the Services or others."
+        ]
+      },
+      {
+        "heading": "Paid Services, Subscriptions, and Billing",
+        "paragraphs": [
+          "Some features may require payment, a subscription, an app-store purchase, or a separate commercial agreement. By purchasing a paid feature, you agree to pay all applicable fees, taxes, and charges using an approved payment method.",
+          "Unless otherwise stated, subscriptions renew automatically until cancelled. You are responsible for managing cancellations, renewal settings, and billing details through the applicable checkout flow, app store, account page, or support channel made available for the Services.",
+          "Prices, plan features, usage limits, and commercial terms may change prospectively. Except where required by law, payments are non-refundable, and we may suspend or revoke paid access if charges are reversed, unpaid, disputed, or reasonably suspected to be fraudulent."
+        ]
+      },
+      {
+        "heading": "Acceptable Use",
+        "paragraphs": [
+          "You may use the Services only for lawful purposes and only in ways that do not violate the rights of others, interfere with the Services, or create legal, reputational, or security risk for us or third parties."
+        ],
+        "items": [
+          "Use the Services for unlawful, fraudulent, deceptive, abusive, defamatory, harassing, or infringing activity.",
+          "Upload, transmit, or distribute malware, harmful code, spam, or unauthorized advertising.",
+          "Attempt to gain unauthorized access to accounts, systems, source code, data, or non-public areas of the Services.",
+          "Interfere with, disrupt, overload, probe, or circumvent rate limits, security controls, or technical restrictions.",
+          "Reverse engineer, decompile, scrape, copy, or exploit the Services except to the limited extent such restrictions are prohibited by applicable law.",
+          "Use the Services in connection with high-risk, life-critical, safety-critical, or regulated activities where bugs, downtime, or inaccurate output could lead to death, bodily injury, environmental harm, or significant property damage.",
+          "Resell, sublicense, lease, mirror, frame, or commercially exploit the Services except as expressly permitted in writing."
+        ]
+      },
+      {
+        "heading": "User Content and Inputs",
+        "paragraphs": [
+          "You retain ownership of content, data, files, messages, profile information, prompts, feedback, and other materials you submit to the Services (collectively, \"User Content\"). You grant us a non-exclusive, worldwide, royalty-free license to host, store, reproduce, transmit, modify, and display User Content solely as necessary to operate, maintain, secure, improve, and support the Services.",
+          "You are solely responsible for User Content, your conduct, your business decisions, your customer relationships, your legal compliance, and the consequences of using or relying on the Services. We are not responsible for reviewing all User Content, and we may remove or restrict content at our discretion."
+        ]
+      },
+      {
+        "heading": "Third-Party Services and Platform Terms",
+        "paragraphs": [
+          "The Services may depend on or interoperate with third-party providers such as payment processors, app stores, identity providers, cloud hosts, analytics vendors, ad networks, messaging platforms, telecommunications providers, browsers, operating systems, or device manufacturers.",
+          "Your use of those third-party services is governed by their own terms, privacy notices, and platform rules. We do not control and are not responsible for third-party products or services, including their availability, security, accuracy, legality, or business practices."
+        ]
+      },
+      {
+        "heading": "Availability, Changes, and Beta Features",
+        "paragraphs": [
+          "We may add, remove, modify, suspend, or discontinue any part of the Services at any time, with or without notice. Features may change due to product updates, maintenance, legal requirements, security concerns, third-party dependencies, or business decisions.",
+          "We do not guarantee that the Services will be uninterrupted, timely, secure, error-free, or compatible with your systems. Features labeled alpha, beta, early access, preview, or similar are offered for evaluation purposes, may contain bugs or incomplete functionality, and may be changed or withdrawn at any time."
+        ]
+      },
+      {
+        "heading": "No Professional Advice",
+        "paragraphs": [
+          "The Services do not provide legal, tax, accounting, medical, financial, employment, cybersecurity, or other professional advice unless expressly stated in a separate written agreement. Any information or output made available through the Services is for general informational purposes only.",
+          "You are responsible for independently reviewing outputs, maintaining backups, validating decisions, and obtaining professional advice appropriate to your situation before acting on any information from the Services."
+        ]
+      },
+      {
+        "heading": "Disclaimers and Use at Your Own Risk",
+        "paragraphs": [
+          "TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE SERVICES ARE PROVIDED \"AS IS,\" \"AS AVAILABLE,\" AND \"WITH ALL FAULTS.\" {{companyName}} AND ITS AFFILIATES, LICENSORS, SERVICE PROVIDERS, AND PERSONNEL DISCLAIM ALL WARRANTIES, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, QUIET ENJOYMENT, ACCURACY, OR RESULTS.",
+          "WE DO NOT WARRANT THAT THE SERVICES WILL MEET YOUR REQUIREMENTS, OPERATE WITHOUT INTERRUPTION, BE SECURE, BE FREE OF BUGS OR HARMFUL COMPONENTS, OR PREVENT DATA LOSS. YOUR USE OF THE SERVICES IS ENTIRELY AT YOUR OWN RISK.",
+          "WITHOUT LIMITING THE FOREGOING, YOU ACKNOWLEDGE THAT SOFTWARE CAN CONTAIN ERRORS, THIRD-PARTY DEPENDENCIES CAN FAIL, PAYMENTS CAN BE DELAYED OR REJECTED, ACCOUNTS CAN BE SUSPENDED, DATA CAN BE LOST OR CORRUPTED, AND COMMUNICATIONS CAN FAIL. YOU ARE RESPONSIBLE FOR TAKING APPROPRIATE PRECAUTIONS, INCLUDING BACKUPS, TESTING, HUMAN REVIEW, AND INDEPENDENT VERIFICATION."
+        ]
+      },
+      {
+        "heading": "Limitation of Liability",
+        "paragraphs": [
+          "TO THE MAXIMUM EXTENT PERMITTED BY LAW, {{companyName}} AND ITS AFFILIATES, LICENSORS, SERVICE PROVIDERS, AND PERSONNEL WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, BUSINESS, GOODWILL, DATA, USE, OR OTHER INTANGIBLE LOSSES, ARISING OUT OF OR RELATING TO THE SERVICES, EVEN IF ADVISED OF THE POSSIBILITY OF THOSE DAMAGES.",
+          "TO THE MAXIMUM EXTENT PERMITTED BY LAW, OUR AGGREGATE LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THE SERVICES WILL NOT EXCEED THE GREATER OF (A) THE AMOUNT YOU PAID US FOR THE SERVICES IN THE 12 MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM, OR (B) 100 USD OR THE EQUIVALENT AMOUNT IN LOCAL CURRENCY.",
+          "THE LIMITATIONS IN THIS SECTION APPLY TO EVERY THEORY OF LIABILITY, INCLUDING CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY, MISREPRESENTATION, RESTITUTION, OR OTHERWISE, AND APPLY EVEN IF ANY REMEDY FAILS OF ITS ESSENTIAL PURPOSE. WITHOUT LIMITING THE FOREGOING, AND TO THE MAXIMUM EXTENT PERMITTED BY LAW, WE ARE NOT LIABLE FOR LOSSES CAUSED BY BUGS, OUTAGES, DATA LOSS, SECURITY INCIDENTS, ACCOUNT COMPROMISE, INTEGRATION FAILURES, APP-STORE ACTIONS, PAYMENT FAILURES, THIRD-PARTY DOWNTIME, OR YOUR RELIANCE ON THE SERVICES.",
+          "NOTHING IN THESE TERMS EXCLUDES OR LIMITS LIABILITY THAT CANNOT BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW."
+        ]
+      },
+      {
+        "heading": "Indemnification",
+        "paragraphs": [
+          "You will defend, indemnify, and hold harmless {{companyName}}, its affiliates, licensors, service providers, and personnel from and against any claims, demands, actions, proceedings, damages, losses, liabilities, judgments, settlements, costs, and expenses (including reasonable legal fees) arising out of or relating to your use of the Services, your User Content, your breach of these Terms, or your violation of law or the rights of any third party."
+        ]
+      },
+      {
+        "heading": "Suspension and Termination",
+        "paragraphs": [
+          "We may suspend, restrict, or terminate your access to some or all of the Services at any time, with or without notice, if we believe you violated these Terms, created risk, failed to pay fees, engaged in misuse, or if suspension is necessary for security, legal, or operational reasons.",
+          "You may stop using the Services at any time. Sections that by their nature should survive termination will survive, including sections relating to payments owed, intellectual property, disclaimers, limitation of liability, indemnification, suspension, and dispute-related matters."
+        ]
+      },
+      {
+        "heading": "Changes to These Terms",
+        "paragraphs": [
+          "We may update these Terms from time to time. The updated version becomes effective when posted unless a later effective date is stated. If a change is material, we may provide additional notice where reasonably appropriate.",
+          "By continuing to access or use the Services after updated Terms take effect, you agree to the revised Terms. If you do not agree, you must stop using the Services."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "paragraphs": [
+          "Questions about these Terms should be sent to {{contactEmail}}."
+        ]
+      }
+    ]
+  },
+  "dataDeletion": {
+    "requestText": "If you would like your account and data to be deleted, please send a request to our support email address:",
+    "lastUpdatedLabel": "Last updated",
+    "seo": {
+      "title": "Data Deletion Request",
+      "description": "How to request deletion of your account and personal data.",
+      "canonicalPath": "/data-deletion-request"
+    },
+    "title": "Data Deletion Request",
+    "lastUpdated": "Set this date when you publish",
+    "sections": [
+      {
+        "heading": "Placeholder Text",
+        "paragraphs": [
+          "This page is template text and not legal advice. Replace it with text that a lawyer has checked for your product, your providers and your countries, and then remove this section."
+        ]
+      },
+      {
+        "heading": "How to Request Deletion",
+        "paragraphs": [
+          "If you would like your account and personal data associated with the Services to be deleted, send a request to the support email address on this page.",
+          "Please include the email address or account identifier associated with your account so we can locate the correct records and process your request faster."
+        ]
+      },
+      {
+        "heading": "Verification",
+        "paragraphs": [
+          "To protect your account and prevent unauthorized requests, we may ask you to verify your identity or confirm ownership of the account before we delete personal data."
+        ]
+      },
+      {
+        "heading": "What Happens Next",
+        "paragraphs": [
+          "After we verify the request, we will review and process account deletion in line with applicable law and our operational requirements.",
+          "Some information may be retained where required for security, fraud prevention, chargeback handling, tax, accounting, or other legal compliance purposes."
+        ]
+      }
+    ]
+  }
+}

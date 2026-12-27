@@ -1,0 +1,58 @@
+{
+  "name": "saas-template",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": "24"
+  },
+  "workspaces": [
+    "packages/contracts",
+    "apps/api",
+    "apps/web",
+    "apps/admin",
+    "apps/landing",
+    "tests/integration",
+    "apps/mobile-react-native"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:admin": "npm run dev -w apps/admin",
+    "dev:landing": "npm run dev -w apps/landing",
+    "services:up": "npm run services:up -w apps/api",
+    "services:down": "npm run services:down -w apps/api",
+    "db:deploy": "npm run db:deploy -w apps/api",
+    "db:seed": "npm run db:seed -w apps/api",
+    "admin:create": "npm run admin:create -w apps/api",
+    "lint": "npm run lint -w apps/api -w apps/web -w apps/admin -w apps/landing",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test -w apps/api -w apps/web -w apps/admin -w apps/landing",
+    "build": "npm run build -w apps/api -w apps/web -w apps/admin -w apps/landing",
+    "test:contracts": "npm run check:contracts -w tests/integration && npm run check:independence -w tests/integration",
+    "test:db": "npm run test:db -w apps/api",
+    "test:api-integration": "npm run test:integration -w apps/api",
+    "test:journeys": "npm run test:apps -w tests/integration",
+    "test:journeys:mobile": "npm run test:mobile -w tests/integration",
+    "test:production": "npm run test:production -w tests/integration",
+    "dev:mobile-react-native": "npm start -w apps/mobile-react-native"
+  },
+  "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "^6.3.0"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.2.1"
+    },
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    },
+    "@prisma/config": {
+      "effect": "3.22.1"
+    },
+    "prisma": {
+      "mysql2": "3.25.0"
+    }
+  }
+}

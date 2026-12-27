@@ -1,0 +1,311 @@
+{
+  "cookieSession": {
+    "user": {
+      "id": "u",
+      "name": "Ada",
+      "email": null,
+      "phoneNumber": null,
+      "emailVerified": true,
+      "profilePhotoUrl": null,
+      "consent": null
+    },
+    "access": "new-access"
+  },
+  "mobileSession": {
+    "user": {
+      "id": "u",
+      "name": "Ada",
+      "email": null,
+      "phoneNumber": null,
+      "emailVerified": true,
+      "profilePhotoUrl": null,
+      "consent": null
+    },
+    "access": "new-access",
+    "refresh": "new-refresh",
+    "isNewUser": false
+  },
+  "stripeSubscription": {
+    "subscription": {
+      "id": "sub_fixture",
+      "userId": "u",
+      "planId": "sub.monthly",
+      "status": "ACTIVE",
+      "provider": "STRIPE",
+      "isEntitled": true,
+      "currentPeriodStart": "2026-01-01T00:00:00.000Z",
+      "currentPeriodEnd": "2026-02-01T00:00:00.000Z",
+      "canceledAt": null,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "plan": {
+        "id": "sub.monthly",
+        "name": "Monthly",
+        "description": null,
+        "priceCents": 999,
+        "currency": "USD",
+        "interval": "MONTH",
+        "stripePriceId": "price_sub.monthly",
+        "appleProductId": "sub.monthly",
+        "googleProductId": null
+      }
+    },
+    "subscriptionAction": "unchanged",
+    "paymentIntentClientSecret": null
+  },
+  "stripePurchase": {
+    "purchase": {
+      "id": "<purchaseId>",
+      "status": "PENDING",
+      "amountCents": 99,
+      "currency": "USD",
+      "provider": "STRIPE",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "product": {
+        "id": "credits",
+        "name": "Credits",
+        "description": null,
+        "priceCents": 99,
+        "currency": "USD",
+        "value": 10,
+        "isConsumable": true,
+        "stripeProductId": "credits",
+        "appleProductId": "credits",
+        "googleProductId": null
+      }
+    },
+    "paymentIntentStatus": "requires_action",
+    "paymentIntentClientSecret": "secret"
+  },
+  "finalizedPurchase": {
+    "purchase": {
+      "id": "<purchaseId>",
+      "status": "SUCCEEDED",
+      "amountCents": 99,
+      "currency": "USD",
+      "provider": "STRIPE",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "product": {
+        "id": "credits",
+        "name": "Credits",
+        "description": null,
+        "priceCents": 99,
+        "currency": "USD",
+        "value": 10,
+        "isConsumable": true,
+        "stripeProductId": "credits",
+        "appleProductId": "credits",
+        "googleProductId": null
+      }
+    },
+    "paymentIntentStatus": "succeeded"
+  },
+  "iapSync": {
+    "subscriptions": [
+      {
+        "id": "sub_fixture",
+        "userId": "u",
+        "planId": "sub.monthly",
+        "status": "ACTIVE",
+        "provider": "STRIPE",
+        "isEntitled": true,
+        "currentPeriodStart": "2026-01-01T00:00:00.000Z",
+        "currentPeriodEnd": "2026-02-01T00:00:00.000Z",
+        "canceledAt": null,
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "plan": {
+          "id": "sub.monthly",
+          "name": "Monthly",
+          "description": null,
+          "priceCents": 999,
+          "currency": "USD",
+          "interval": "MONTH",
+          "stripePriceId": "price_sub.monthly",
+          "appleProductId": "sub.monthly",
+          "googleProductId": null
+        }
+      }
+    ],
+    "iapSync": {
+      "appleTransactionIds": [
+        "2000",
+        "9"
+      ],
+      "googlePurchaseTokens": [],
+      "failures": [
+        {
+          "provider": "APPLE",
+          "kind": "product",
+          "reference": "retryable-receipt",
+          "code": "VALIDATION_FAILED",
+          "retryable": true
+        }
+      ]
+    }
+  },
+  "retryableConflict": {
+    "error": "The purchase is still processing.",
+    "code": "REQUEST_IN_PROGRESS"
+  },
+  "defaultPaymentMethod": {
+    "id": "99999999-9999-4999-8999-999999999999",
+    "userId": "u",
+    "stripePaymentMethodId": "pm_u",
+    "isDefault": true,
+    "type": "CARD",
+    "provider": "stripe",
+    "last4": "4242",
+    "brand": "visa",
+    "expMonth": 12,
+    "expYear": 2040
+  },
+  "supportRequest": {
+    "message": "Support request submitted successfully",
+    "requestId": "88888888-8888-4888-8888-888888888888"
+  },
+  "customerProducts": [
+    {
+      "id": "credits",
+      "name": "Credits",
+      "description": null,
+      "priceCents": 99,
+      "currency": "USD",
+      "value": 10,
+      "isConsumable": true,
+      "stripeProductId": "credits",
+      "appleProductId": "credits",
+      "googleProductId": null,
+      "offerRevision": 1,
+      "metadata": {
+        "purchaseEffect": {
+          "kind": "credits"
+        }
+      }
+    }
+  ],
+  "adminProducts": [
+    {
+      "id": "credits",
+      "name": "Credits",
+      "description": null,
+      "priceCents": 99,
+      "currency": "USD",
+      "value": 10,
+      "isConsumable": true,
+      "stripeProductId": "credits",
+      "appleProductId": "credits",
+      "googleProductId": null,
+      "offerRevision": 1,
+      "metadata": {
+        "purchaseEffect": {
+          "kind": "credits"
+        }
+      },
+      "legacyPurchaseEffect": false,
+      "isGrantable": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "adminUserDetail": {
+    "id": "u",
+    "name": "Ada",
+    "email": null,
+    "phoneNumber": null,
+    "bio": null,
+    "birthdate": null,
+    "profilePhotoUrl": null,
+    "emailVerified": false,
+    "emailVerifiedAt": null,
+    "credits": 10,
+    "status": "ACTIVE",
+    "isActive": true,
+    "isStaff": false,
+    "adminRole": null,
+    "adminMfaEnabled": false,
+    "attribution": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
+    "lastSeenAt": null,
+    "subscriptions": [
+      {
+        "id": "sub_fixture",
+        "userId": "u",
+        "planId": "sub.monthly",
+        "status": "EXPIRED",
+        "provider": "STRIPE",
+        "isEntitled": false,
+        "currentPeriodStart": null,
+        "currentPeriodEnd": null,
+        "canceledAt": null,
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "plan": {
+          "id": "sub.monthly",
+          "name": "Monthly",
+          "description": null,
+          "priceCents": 999,
+          "currency": "USD",
+          "interval": "MONTH",
+          "stripePriceId": "price_sub.monthly",
+          "appleProductId": "sub.monthly",
+          "googleProductId": null
+        },
+        "stripeSubscriptionId": "sub_test",
+        "appleOriginalTransactionId": null,
+        "googlePurchaseToken": null
+      }
+    ],
+    "oneTimePurchases": [
+      {
+        "id": "<purchaseId>",
+        "status": "SUCCEEDED",
+        "amountCents": 99,
+        "currency": "USD",
+        "provider": "STRIPE",
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "product": {
+          "id": "credits",
+          "name": "Credits",
+          "description": null,
+          "priceCents": 99,
+          "currency": "USD",
+          "value": 10,
+          "isConsumable": true,
+          "stripeProductId": "credits",
+          "appleProductId": "credits",
+          "googleProductId": null
+        },
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    ],
+    "_count": {
+      "subscriptions": 1,
+      "oneTimePurchases": 1
+    }
+  },
+  "subscriptionDetail": {
+    "id": "sub_fixture",
+    "userId": "u",
+    "planId": "sub.monthly",
+    "status": "EXPIRED",
+    "provider": "STRIPE",
+    "isEntitled": false,
+    "currentPeriodStart": null,
+    "currentPeriodEnd": null,
+    "canceledAt": null,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "plan": {
+      "id": "sub.monthly",
+      "name": "Monthly",
+      "description": null,
+      "priceCents": 999,
+      "currency": "USD",
+      "interval": "MONTH",
+      "stripePriceId": "price_sub.monthly",
+      "appleProductId": "sub.monthly",
+      "googleProductId": null
+    },
+    "stripeSubscriptionId": "sub_test",
+    "appleOriginalTransactionId": null,
+    "googlePurchaseToken": null
+  }
+}

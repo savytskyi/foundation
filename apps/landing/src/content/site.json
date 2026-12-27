@@ -1,0 +1,45 @@
+{
+  "name": "Your Product",
+  "locale": "en-US",
+  "tagline": "One clear sentence about what your product does",
+  "description": "Placeholder description. Say who your product is for and which problem it solves.",
+  "url": "https://yourdomain.example",
+  "app": {
+    "url": "https://app.yourdomain.example",
+    "loginPath": "/login",
+    "signupPath": "/signup"
+  },
+  "legal": {
+    "privacy": "/privacy-policy",
+    "terms": "/terms-of-service",
+    "dataDeletion": "/data-deletion-request"
+  },
+  "logo": "/favicon.svg",
+  "defaultOgImage": "/images/og-image.png",
+  "defaultOgImageAlt": "Abstract shapes in the brand colors",
+  "company": {
+    "name": "Your Company",
+    "email": "hello@yourdomain.example"
+  },
+  "social": [],
+  "cta": {
+    "primaryLabel": "Create account",
+    "primaryHref": "app:signup",
+    "loginLabel": "Log in",
+    "loginHref": "app:login"
+  },
+  "navigation": {
+    "menuLabel": "Menu",
+    "mainAriaLabel": "Main navigation",
+    "mobileAriaLabel": "Mobile navigation",
+    "footerAriaLabel": "Footer navigation"
+  },
+  "accessibility": {
+    "skipToContent": "Skip to content"
+  },
+  "footer": {
+    "disclaimer": "Placeholder content from the landing page template.",
+    "copyrightSuffix": "All rights reserved.",
+    "contactPrompt": "Need help? Email"
+  }
+}

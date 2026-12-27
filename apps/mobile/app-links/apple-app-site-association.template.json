@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["<APPLE_TEAM_ID>.<IOS_BUNDLE_ID>"],
+        "components": [
+          { "/": "/home" },
+          { "/": "/home/*" },
+          { "/": "/auth/*" }
+        ]
+      }
+    ]
+  }
+}

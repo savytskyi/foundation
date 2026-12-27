@@ -1,0 +1,131 @@
+---
+import { navigation, site } from "../lib/content";
+
+// Change brand name and global CTA in src/content/site.json.
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<header data-nav-root class="site-header sticky top-4 z-40">
+  <div class="container-shell">
+    <div class="nav-shell flex items-center justify-between gap-4 px-4 py-3 sm:px-5">
+      <a
+        href="/"
+        class="flex items-center gap-2"
+        data-track="nav_clicked"
+        data-track-location="nav_brand"
+      >
+        <img src={site.logo} alt="" width="44" height="44" class="h-11 w-11 rounded-[1.2rem]" />
+        <span class="text-lg font-semibold tracking-[-0.05em] text-slate-950 sm:text-xl">{site.name}</span>
+      </a>
+
+      <nav class="hidden items-center gap-1 md:flex" aria-label={site.navigation.mainAriaLabel}>
+        {
+          navigation.main.map((item) => (
+            <a
+              href={item.href}
+              data-track="nav_clicked"
+              data-track-location="nav_desktop"
+              aria-current={currentPath === item.href ? "page" : undefined}
+              class:list={[
+                "rounded-full px-4 py-2.5 text-sm font-semibold transition",
+                currentPath === item.href
+                  ? "bg-slate-950 text-white"
+                  : "text-slate-700 hover:bg-white hover:text-slate-950",
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="hidden items-center gap-1 md:flex">
+        <a
+          href={site.cta.loginHref}
+          data-track="nav_clicked"
+          data-track-location="nav_login"
+          class="rounded-full px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-white hover:text-slate-950"
+        >
+          {site.cta.loginLabel}
+        </a>
+        <a
+          href={site.cta.primaryHref}
+          data-track="cta_clicked"
+          data-track-location="nav_primary_cta"
+          class="action-button action-button--accent action-button--compact"
+        >
+          {site.cta.primaryLabel}
+        </a>
+      </div>
+
+      <details data-nav-menu class="relative md:hidden">
+        <summary class="action-button action-button--accent action-button--compact list-none">{site.navigation.menuLabel}</summary>
+        <div class="surface-card editorial-card absolute right-0 mt-2 max-h-[calc(100dvh-7rem)] w-64 overflow-y-auto p-3">
+          <nav class="flex flex-col gap-1" aria-label={site.navigation.mobileAriaLabel}>
+            {
+              navigation.main.map((item) => (
+                <a
+                  href={item.href}
+                  data-track="nav_clicked"
+                  data-track-location="nav_mobile"
+                  aria-current={currentPath === item.href ? "page" : undefined}
+                  class:list={[
+                    "rounded-2xl px-3 py-2.5 text-sm font-semibold transition",
+                    currentPath === item.href
+                      ? "bg-slate-950 text-white"
+                      : "text-slate-700 hover:bg-white",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+            <a
+              href={site.cta.loginHref}
+              data-track="nav_clicked"
+              data-track-location="nav_login"
+              class="rounded-2xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-white"
+            >
+              {site.cta.loginLabel}
+            </a>
+            <a
+              href={site.cta.primaryHref}
+              data-track="cta_clicked"
+              data-track-location="nav_mobile_cta"
+              class="action-button action-button--accent action-button--compact mt-2 justify-center"
+            >
+              {site.cta.primaryLabel}
+            </a>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  {
+    const header = document.querySelector("[data-nav-root]");
+    const menu = header.querySelector("[data-nav-menu]");
+    const syncNavState = () => header.classList.toggle("is-scrolled", window.scrollY > 14);
+
+    syncNavState();
+    window.addEventListener("scroll", syncNavState, { passive: true });
+
+    // The menu works without this script. These are the usual ways to close it.
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+  }
+</script>

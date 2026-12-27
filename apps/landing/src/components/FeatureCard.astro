@@ -1,0 +1,36 @@
+---
+import ContentImage from "./ContentImage.astro";
+
+interface Props {
+  badgeLabel: string;
+  title: string;
+  description: string;
+  icon: "spark" | "search" | "card";
+  image: string;
+  imageAlt: string;
+}
+
+const { badgeLabel, title, description, icon, image, imageAlt } = Astro.props;
+
+const iconMap = {
+  spark: "M5 12h14M12 5v14M8 8l8 8M16 8l-8 8",
+  search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.1-4.1",
+  card: "M3 7h18M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",
+};
+---
+
+<article class="surface-card editorial-card flex flex-col p-6 sm:p-7">
+  <div class="feature-card-head">
+    <div class="feature-card-icon text-slate-900" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d={iconMap[icon]}></path>
+      </svg>
+    </div>
+    <span class="card-badge">{badgeLabel}</span>
+  </div>
+  <h3 class="title-bubble mt-6 max-w-sm text-2xl leading-[1.02] text-slate-950 sm:text-3xl">{title}</h3>
+  <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-700 sm:text-base">{description}</p>
+  <div class="feature-card-visual">
+    <ContentImage name={image} alt={imageAlt} sizes="(min-width: 768px) 640px, 100vw" class="h-48 w-full rounded-[1.25rem] object-cover sm:h-56" />
+  </div>
+</article>

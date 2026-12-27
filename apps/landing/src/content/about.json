@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "About",
+    "description": "About the company behind the product.",
+    "canonicalPath": "/about"
+  },
+  "title": "About the company",
+  "intro": "Placeholder text. Say who you are and why you built this product.",
+  "mission": {
+    "title": "Our mission",
+    "text": "Placeholder text. Describe what you want to change for your customers."
+  },
+  "values": [
+    {
+      "title": "First value",
+      "description": "What you believe and how customers notice it."
+    },
+    {
+      "title": "Second value",
+      "description": "What you believe and how customers notice it."
+    },
+    {
+      "title": "Third value",
+      "description": "What you believe and how customers notice it."
+    }
+  ],
+  "teamImage": {
+    "image": "feature-2.svg",
+    "imageAlt": ""
+  }
+}

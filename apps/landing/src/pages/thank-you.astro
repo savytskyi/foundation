@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ui } from "../lib/content";
+---
+
+<BaseLayout {...ui.thankYou.seo} noindex={true}>
+  <section class="section-space">
+    <div class="container-shell">
+      <div class="cta-glow mx-auto max-w-3xl rounded-[2rem] p-8 text-white sm:p-11">
+        <p class="text-xs font-semibold uppercase tracking-[0.15em] text-white">{ui.thankYou.eyebrow}</p>
+        <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{ui.thankYou.title}</h1>
+        <p class="mt-4 max-w-2xl text-base text-slate-200">
+          {ui.thankYou.description}
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a
+            href={ui.thankYou.primaryCta.href}
+            class="action-button action-button--light action-button--compact"
+            data-track="cta_clicked"
+            data-track-location="thank_you_primary"
+          >
+            {ui.thankYou.primaryCta.label}
+          </a>
+          <a
+            href={ui.thankYou.secondaryCta.href}
+            class="action-button action-button--ghost action-button--compact"
+            data-track="cta_clicked"
+            data-track-location="thank_you_secondary"
+          >
+            {ui.thankYou.secondaryCta.label}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { trackLead } from "../lib/analytics/events";
+  import { takeSubmittedForm } from "../lib/submittedForm";
+
+  // Only after a real submission, not when somebody opens or reloads this address.
+  window.addEventListener("load", () => {
+    const form = takeSubmittedForm();
+
+    if (form) {
+      trackLead(form);
+    }
+  });
+</script>

@@ -1,0 +1,36 @@
+{
+  "main": [
+    { "label": "Home", "href": "/" },
+    { "label": "Pricing", "href": "/pricing" },
+    { "label": "Blog", "href": "/blog" },
+    { "label": "FAQ", "href": "/faq" },
+    { "label": "About", "href": "/about" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "footer": {
+    "product": {
+      "title": "Product",
+      "items": [
+        { "label": "Home", "href": "/" },
+        { "label": "Pricing", "href": "/pricing" },
+        { "label": "Blog", "href": "/blog" }
+      ]
+    },
+    "company": {
+      "title": "Company",
+      "items": [
+        { "label": "About", "href": "/about" },
+        { "label": "Contact", "href": "/contact" },
+        { "label": "FAQ", "href": "/faq" }
+      ]
+    },
+    "legal": {
+      "title": "Legal",
+      "items": [
+        { "label": "Data Deletion", "href": "legal:dataDeletion" },
+        { "label": "Privacy Policy", "href": "legal:privacy" },
+        { "label": "Terms of Service", "href": "legal:terms" }
+      ]
+    }
+  }
+}

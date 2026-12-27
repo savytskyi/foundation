@@ -1,0 +1,57 @@
+{
+  "products": [
+    {
+      "id": "credits",
+      "name": "Credits",
+      "description": "10 Credits",
+      "priceCents": 99,
+      "currency": "USD",
+      "isConsumable": true,
+      "value": 10,
+      "appleProductId": "credits",
+      "googleProductId": "credits",
+      "stripeProductId": "credits",
+      "metadata": { "purchaseEffect": { "kind": "credits" } }
+    },
+    {
+      "id": "premium_package",
+      "name": "Premium Pack",
+      "description": "Unlock premium features",
+      "priceCents": 999,
+      "currency": "USD",
+      "isConsumable": false,
+      "value": 0,
+      "appleProductId": "premium_package",
+      "googleProductId": "premium_package",
+      "stripeProductId": "premium_package",
+      "metadata": {
+        "type": "premium_pack",
+        "purchaseEffect": { "kind": "premium_pack" }
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "sub.monthly",
+      "name": "Monthly",
+      "description": "Premium features with monthly billing",
+      "interval": "MONTH",
+      "priceCents": 999,
+      "currency": "USD",
+      "stripePriceId": null,
+      "appleProductId": "sub.monthly",
+      "googleProductId": "sub.monthly"
+    },
+    {
+      "id": "sub.annual",
+      "name": "Annual",
+      "description": "Premium features with yearly billing",
+      "interval": "YEAR",
+      "priceCents": 9999,
+      "currency": "USD",
+      "stripePriceId": null,
+      "appleProductId": "sub.annual",
+      "googleProductId": "sub.annual"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+---
+import { ui } from "../lib/content";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  placeholder: string;
+  buttonLabel: string;
+  successTitle: string;
+  messages: { success: string; failure: string };
+}
+
+const { eyebrow, title, subtitle, placeholder, buttonLabel, successTitle, messages } = Astro.props;
+---
+
+<section class="section-space-sm" data-track-view="email_capture">
+  <div class="container-shell">
+    <div class="surface-card editorial-card email-capture-card p-6 sm:p-8 lg:p-10" data-email-capture>
+      <div class="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center" data-email-capture-panel="form">
+        <div class="space-y-4">
+          <span class="card-badge">{eyebrow}</span>
+          <h2 class="title-bubble max-w-2xl text-4xl leading-[1.02] tracking-[-0.02em] text-slate-950 sm:text-5xl">{title}</h2>
+          <p class="max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">{subtitle}</p>
+        </div>
+
+        <form
+          action="/api/email-capture"
+          method="POST"
+          class="email-capture-form-shell rounded-[1.9rem] p-5 sm:p-6"
+          data-email-capture-form
+          data-failure-message={messages.failure}
+        >
+          <label class="block space-y-2" for="email-capture-email">
+            <span class="text-sm font-semibold text-slate-700">{ui.emailCapture.emailLabel}</span>
+            <input
+              id="email-capture-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="320"
+              placeholder={placeholder}
+              class="form-control rounded-[1.15rem]"
+              aria-describedby="email-capture-error"
+              required
+            />
+          </label>
+
+          <input type="text" name="company" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+          <input type="hidden" name="redirectTo" value="/thank-you" />
+          <input type="hidden" name="attribution" value="" data-attribution />
+
+          <p id="email-capture-error" class="mt-3 hidden rounded-2xl bg-rose-50 px-4 py-3 text-sm text-rose-700" data-form-error role="alert"></p>
+
+          <button
+            type="submit"
+            class="action-button action-button--accent action-button--compact mt-4 flex w-full justify-center disabled:cursor-not-allowed disabled:opacity-75"
+            data-idle-label={buttonLabel}
+            data-loading-label={ui.emailCapture.sendingLabel}
+          >
+            {buttonLabel}
+          </button>
+        </form>
+      </div>
+
+      <div class="email-capture-success hidden rounded-[2rem] p-7 text-slate-950 sm:p-8" data-email-capture-panel="success" tabindex="-1">
+        <span class="card-badge">{ui.emailCaptureSuccessBadge}</span>
+        <h3 class="title-bubble mt-5 max-w-xl text-4xl leading-[1.02] tracking-[-0.02em] sm:text-5xl">{successTitle}</h3>
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-800 sm:text-base">{messages.success}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { track, trackLead } from "../lib/analytics/events";
+  import { enhanceLeadForm } from "../lib/leadFormClient";
+
+  const form = document.querySelector<HTMLFormElement>("[data-email-capture-form]");
+
+  if (form) {
+    enhanceLeadForm(form, {
+      onSuccess: () => {
+        const root = form.closest("[data-email-capture]");
+        const success = root?.querySelector<HTMLElement>('[data-email-capture-panel="success"]');
+        root?.querySelector('[data-email-capture-panel="form"]')?.classList.add("hidden");
+        success?.classList.remove("hidden");
+        success?.focus();
+        trackLead("email_capture");
+      },
+      onFailure: () => track("form_failed", { form: "email_capture" }),
+    });
+  }
+</script>
+
+<style>
+  .email-capture-card {
+    background:
+      radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 30%),
+      radial-gradient(circle at 100% 10%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 32%),
+      linear-gradient(180deg, rgba(255, 253, 247, 0.94) 0%, rgba(255, 248, 231, 0.98) 100%);
+  }
+
+  .email-capture-form-shell {
+    border: 1px solid rgba(17, 19, 24, 0.08);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.52),
+      0 20px 40px -34px rgba(17, 19, 24, 0.4);
+    backdrop-filter: blur(10px);
+  }
+
+  .email-capture-success {
+    background:
+      radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.28), transparent 35%),
+      linear-gradient(180deg, #bad3c4 0%, #deeee6 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+</style>

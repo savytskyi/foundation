@@ -1,0 +1,21 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+  /** Use h1 for the main heading of a page. */
+  level?: "h1" | "h2";
+}
+
+const { eyebrow, title, description, align = "left", level: Heading = "h2" } = Astro.props;
+const aligned = align === "center";
+---
+
+<div class:list={["space-y-4", aligned && "mx-auto max-w-3xl text-center"]}>
+  {eyebrow && <p class:list={["card-badge", aligned && "mx-auto"]}>{eyebrow}</p>}
+  <Heading class:list={["title-bubble max-w-2xl text-4xl leading-[1.02] tracking-[-0.02em] text-slate-950 sm:text-5xl", aligned && "mx-auto"]}>
+    {title}
+  </Heading>
+  {description && <p class:list={["max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg", aligned && "mx-auto"]}>{description}</p>}
+</div>

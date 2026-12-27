@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="354" viewBox="0 0 960 354" role="img" aria-labelledby="title description">
+<title id="title">Four apps on one SaaS foundation</title>
+<desc id="description">Landing, Web, Mobile and Admin sit above a shared Express API foundation for accounts, billing and access. This illustration groups the apps conceptually.</desc>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#e8e4d8"/></pattern></defs>
+<rect x="1" y="1" width="958" height="352" rx="23" fill="#f7f5ee" stroke="#e8e4d8"/>
+<rect x="1" y="1" width="958" height="352" rx="23" fill="url(#grid)"/>
+<path d="M42 67V43h24m828 0h24v24M42 287v24h24m828 0h24v-24" fill="none" stroke="#93a49a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M186 92v111h588V92M382 92v111m196-111v111" fill="none" stroke="#225d47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="94" y="206" width="772" height="84" rx="15" fill="#d2ded2" stroke="#93a49a"/>
+<rect x="94" y="192" width="772" height="84" rx="15" fill="#ccebd3" stroke="#225d47"/>
+<g transform="translate(119 215) scale(1)" fill="none" stroke="#225d47" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="m18 3 14 8v14l-14 8-14-8V11zM4 11l14 8 14-8M18 19v14m-7-26 14 8"/></g>
+<text x="175" y="244" fill="#20312c" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="720" >Express API</text>
+<path d="M351 215v38" fill="none" stroke="#93a49a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="378" y="242" fill="#225d47" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="570" >Accounts  ·  Billing  ·  Access</text>
+<path d="M786 233h41" fill="none" stroke="#93a49a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="787" cy="233" r="5" fill="#faac8c"/>
+<circle cx="807" cy="233" r="4" fill="#225d47"/>
+<circle cx="827" cy="233" r="4" fill="#225d47"/>
+<rect x="94" y="66" width="184" height="100" rx="12" fill="#d2ded2" stroke="#93a49a"/>
+<rect x="94" y="59" width="184" height="100" rx="12" fill="#fffdf7" stroke="#93a49a"/>
+<g transform="translate(168 72) scale(1)" fill="none" stroke="#225d47" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="30" height="26" rx="3"/><path d="M3 12h30m-24 7h15m-15 6h9"/><circle cx="8" cy="8.5" r=".55"/></g>
+<text x="186" y="139" fill="#20312c" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="660" text-anchor="middle">Landing</text>
+<circle cx="186" cy="192" r="4" fill="#225d47"/>
+<rect x="290" y="66" width="184" height="100" rx="12" fill="#d2ded2" stroke="#93a49a"/>
+<rect x="290" y="59" width="184" height="100" rx="12" fill="#fffdf7" stroke="#93a49a"/>
+<g transform="translate(364 72) scale(1)" fill="none" stroke="#225d47" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="30" height="22" rx="3"/><path d="M11 33h14m-7-7v7m-6-21-3 3 3 3m12-6 3 3-3 3m-4-7-4 8"/></g>
+<text x="382" y="139" fill="#20312c" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="660" text-anchor="middle">Web</text>
+<circle cx="382" cy="192" r="4" fill="#225d47"/>
+<rect x="486" y="66" width="184" height="100" rx="12" fill="#d2ded2" stroke="#93a49a"/>
+<rect x="486" y="59" width="184" height="100" rx="12" fill="#fffdf7" stroke="#93a49a"/>
+<g transform="translate(560 72) scale(1)" fill="none" stroke="#225d47" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="18" height="32" rx="4"/><path d="M15 7h6m-4 22h2"/></g>
+<text x="578" y="139" fill="#20312c" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="660" text-anchor="middle">Mobile</text>
+<circle cx="578" cy="192" r="4" fill="#225d47"/>
+<rect x="682" y="66" width="184" height="100" rx="12" fill="#d2ded2" stroke="#93a49a"/>
+<rect x="682" y="59" width="184" height="100" rx="12" fill="#fffdf7" stroke="#93a49a"/>
+<g transform="translate(756 72) scale(1)" fill="none" stroke="#225d47" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h26M5 18h26M5 28h26"/><circle cx="13" cy="8" r="3" fill="#fffdf7"/><circle cx="23" cy="18" r="3" fill="#fffdf7"/><circle cx="16" cy="28" r="3" fill="#fffdf7"/></g>
+<text x="774" y="139" fill="#20312c" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="660" text-anchor="middle">Admin</text>
+<circle cx="774" cy="192" r="4" fill="#225d47"/>
+<path d="M112 302h52m18 0h18m560 0h18m18 0h52" fill="none" stroke="#93a49a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

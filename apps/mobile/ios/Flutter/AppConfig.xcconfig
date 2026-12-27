@@ -1,0 +1,20 @@
+// Settings of the iOS app. Your own values go into AppConfig.local.xcconfig
+// next to this file, which git ignores and which wins over this one.
+// See docs/IOS.md.
+APP_BUNDLE_ID = com.example.saas
+APP_DISPLAY_NAME = SaaS Template
+APP_DEVELOPMENT_TEAM =
+
+// Host of your website for https links that open the app. Must equal APP_LINK_HOST in .env.
+APP_LINK_HOST = app.example.com
+// Must equal DEEP_LINK_SCHEME in .env.
+DEEP_LINK_SCHEME = template.deeplink
+
+// The iOS OAuth client, and the same id reversed (com.googleusercontent.apps.…).
+GOOGLE_APPLE_CLIENT_ID = not-configured
+GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.not-configured
+
+FACEBOOK_APP_ID = 0
+FACEBOOK_CLIENT_TOKEN = not-configured
+
+#include? "AppConfig.local.xcconfig"

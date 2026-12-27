@@ -1,0 +1,42 @@
+name: Landing page
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/landing/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+      - '.github/workflows/landing.yml'
+  pull_request:
+    paths:
+      - 'apps/landing/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+      - '.github/workflows/landing.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci -w apps/landing
+      - run: npm run lint -w apps/landing
+      - run: npm run check -w apps/landing
+      - run: npm run coverage -w apps/landing
+      # Builds for production twice, with and without optional settings, and checks the output.
+      - run: npm run test:build -w apps/landing
+      - run: npm audit --omit=dev --audit-level=high -w apps/landing

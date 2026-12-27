@@ -1,0 +1,29 @@
+---
+interface Props {
+  badgeLabel: string;
+  title: string;
+  logos: string[];
+}
+
+const { badgeLabel, title, logos } = Astro.props;
+---
+
+<section class="section-space-sm pt-0">
+  <div class="container-shell">
+    <div class="surface-card editorial-card card-accent-cream px-5 py-6 sm:px-7">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="space-y-3">
+          <p class="card-badge">{badgeLabel}</p>
+          <p class="max-w-xl text-sm font-medium leading-relaxed text-slate-700 sm:text-base">{title}</p>
+        </div>
+        <ul class="trusted-logo-rail">
+          {
+            logos.map((logo) => (
+              <li class="trusted-logo-wordmark">{logo}</li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+name: Bug
+description: Something does not work as documented
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Do not report vulnerabilities here. Use "Report a vulnerability" on the Security tab. Check docs/TROUBLESHOOTING.md and
+        docs/KNOWN_LIMITATIONS.md first, and remove keys and personal data from logs.
+  - type: dropdown
+    id: application
+    attributes:
+      label: Application
+      options: [API, Web app, Admin panel, Landing page, Mobile app, Setup or documentation]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected and actual result
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit, operating system, Node or Flutter version
+    validations:
+      required: true

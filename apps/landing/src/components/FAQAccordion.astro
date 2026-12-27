@@ -1,0 +1,36 @@
+---
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: FAQItem[];
+  openLabel: string;
+  closeLabel: string;
+}
+
+const { items, openLabel, closeLabel } = Astro.props;
+---
+
+<div class="space-y-3">
+  {
+    items.map((item) => (
+      <details
+        class="surface-card editorial-card p-5 group"
+        data-track-toggle="faq_opened"
+        data-track-label={item.question}
+      >
+        <summary class="cursor-pointer list-none pr-8 text-left text-base font-semibold text-slate-900 marker:content-none">
+          {item.question}
+          {/* Screen readers already announce whether the answer is open. */}
+          <span aria-hidden="true" class="float-right rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-600 transition group-open:bg-slate-950 group-open:text-white">
+            <span class="group-open:hidden">{openLabel}</span>
+            <span class="hidden group-open:inline">{closeLabel}</span>
+          </span>
+        </summary>
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">{item.answer}</p>
+      </details>
+    ))
+  }
+</div>

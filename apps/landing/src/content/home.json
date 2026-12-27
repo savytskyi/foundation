@@ -1,0 +1,177 @@
+{
+  "seo": {
+    "title": "What it does, in one line",
+    "description": "Placeholder description of your product for search results and link previews.",
+    "canonicalPath": "/"
+  },
+  "hero": {
+    "eyebrow": "Short category name",
+    "title": "Say what your product does in one line.",
+    "description": "Placeholder text. Explain who it is for and what gets easier. Edit this page in src/content/home.json.",
+    "primaryCta": {
+      "label": "Create account",
+      "href": "app:signup"
+    },
+    "secondaryCta": {
+      "label": "See pricing",
+      "href": "/pricing"
+    },
+    "mainCard": {
+      "title": "Describe the main benefit",
+      "subtitle": "Use one or two sentences that a new visitor understands without knowing your product.",
+      "image": "hero-main.svg",
+      "imageAlt": ""
+    },
+    "sideCards": [
+      {
+        "title": "First highlight",
+        "subtitle": "A short supporting line.",
+        "image": "hero-side-1.svg",
+        "imageAlt": ""
+      },
+      {
+        "title": "Second highlight",
+        "subtitle": "A short supporting line.",
+        "image": "hero-side-2.svg",
+        "imageAlt": ""
+      }
+    ]
+  },
+  "socialProof": {
+    "badgeLabel": "Customers",
+    "title": "Companies that use the product",
+    "logos": []
+  },
+  "problem": {
+    "eyebrow": "The problem",
+    "badgeLabel": "Common problems",
+    "cardTitle": "Name the problem your customers know well.",
+    "title": "Why people look for a product like yours",
+    "description": "Placeholder text. Describe the situation before your product, in your customers' own words.",
+    "points": [
+      "First problem your product solves",
+      "Second problem your product solves",
+      "Third problem your product solves"
+    ]
+  },
+  "solution": {
+    "kickerLabel": "How it works",
+    "kickerValueSuffix": "steps",
+    "title": "From sign-up to first result",
+    "steps": [
+      {
+        "title": "Create an account",
+        "description": "Sign up with an email address or a social login."
+      },
+      {
+        "title": "Choose a plan",
+        "description": "Pick a plan in the app. Payment happens there, not on this site."
+      },
+      {
+        "title": "Start working",
+        "description": "Describe the first thing a new customer does."
+      }
+    ]
+  },
+  "features": {
+    "title": "What customers get",
+    "description": "Placeholder text. Pick the three features that matter most to a new customer.",
+    "badgeLabel": "Feature",
+    "items": [
+      {
+        "title": "First feature",
+        "description": "Explain the result for the customer, not the technology.",
+        "icon": "spark",
+        "image": "feature-1.svg",
+        "imageAlt": ""
+      },
+      {
+        "title": "Second feature",
+        "description": "Explain the result for the customer, not the technology.",
+        "icon": "search",
+        "image": "feature-2.svg",
+        "imageAlt": ""
+      },
+      {
+        "title": "Third feature",
+        "description": "Explain the result for the customer, not the technology.",
+        "icon": "card",
+        "image": "feature-3.svg",
+        "imageAlt": ""
+      }
+    ]
+  },
+  "useCases": {
+    "eyebrow": "Use cases",
+    "badgeLabel": "Use case",
+    "metaLabel": "Example",
+    "title": "Who it is for",
+    "items": [
+      {
+        "title": "First audience",
+        "description": "Describe what this group does with your product."
+      },
+      {
+        "title": "Second audience",
+        "description": "Describe what this group does with your product."
+      },
+      {
+        "title": "Third audience",
+        "description": "Describe what this group does with your product."
+      }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "Reviews",
+    "badgeLabel": "Customer",
+    "title": "What customers say",
+    "items": []
+  },
+  "pricingPreview": {
+    "eyebrow": "Pricing",
+    "title": "Simple pricing",
+    "description": "Placeholder prices. They must match the catalogue of your application."
+  },
+  "faqPreview": {
+    "eyebrow": "FAQ",
+    "title": "Common questions",
+    "description": "Short answers for people who are deciding.",
+    "ctaLabel": "Read all FAQs",
+    "ctaHref": "/faq"
+  },
+  "launchEssentials": {
+    "kickerLabel": "Included",
+    "kickerValueSuffix": "items",
+    "title": "Everything in one account",
+    "description": "Placeholder text. List what every customer gets, whatever the plan.",
+    "items": [
+      "Item one",
+      "Item two",
+      "Item three",
+      "Item four"
+    ]
+  },
+  "emailCapture": {
+    "enabled": true,
+    "eyebrow": "Stay in touch",
+    "title": "Get product updates by email",
+    "subtitle": "Leave your email address and we will write when there is something new.",
+    "placeholder": "you@company.com",
+    "buttonLabel": "Keep me posted",
+    "successTitle": "Thank you!",
+    "messages": {
+      "success": "Thank you! We will be in touch.",
+      "invalidEmail": "Please enter a valid email address.",
+      "failure": "We could not save your email right now. Please try again in a moment."
+    }
+  },
+  "finalCta": {
+    "badgeLabel": "Get started",
+    "title": "Repeat the main benefit here",
+    "description": "Placeholder text. One sentence that helps the visitor decide.",
+    "primaryLabel": "Create account",
+    "primaryHref": "app:signup",
+    "secondaryLabel": "Contact us",
+    "secondaryHref": "/contact"
+  }
+}

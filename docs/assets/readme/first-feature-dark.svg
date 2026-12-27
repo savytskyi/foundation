@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title description">
+<title id="title">What you build with the SaaS Template</title>
+<desc id="description">Starting from scratch, build registration, billing, user profiles, attribution, the admin panel, and support before your core product. SaaS Template includes those features, so you can start building your core product.</desc>
+<g font-family="system-ui, -apple-system, sans-serif">
+<rect x="1" y="1" width="471" height="278" rx="18" fill="#30251f" stroke="#61463a"/>
+<text x="23" y="40" fill="#fff0e7" font-size="25" font-weight="700">From scratch</text>
+<text x="23" y="67" fill="#e3bfae" font-size="17" font-weight="400">Build the basics yourself</text>
+<rect x="23" y="94" width="12" height="12" rx="3" fill="none" stroke="#e99d7d"/>
+<text x="44" y="106" fill="#fff0e7" font-size="16" font-weight="500">Registration &amp; sign-in</text>
+<rect x="23" y="125" width="12" height="12" rx="3" fill="none" stroke="#e99d7d"/>
+<text x="44" y="137" fill="#fff0e7" font-size="16" font-weight="500">Billing &amp; subscriptions</text>
+<rect x="23" y="156" width="12" height="12" rx="3" fill="none" stroke="#e99d7d"/>
+<text x="44" y="168" fill="#fff0e7" font-size="16" font-weight="500">User profiles</text>
+<rect x="243" y="94" width="12" height="12" rx="3" fill="none" stroke="#e99d7d"/>
+<text x="264" y="106" fill="#fff0e7" font-size="16" font-weight="500">Campaign attribution</text>
+<rect x="243" y="125" width="12" height="12" rx="3" fill="none" stroke="#e99d7d"/>
+<text x="264" y="137" fill="#fff0e7" font-size="16" font-weight="500">Admin panel</text>
+<rect x="243" y="156" width="12" height="12" rx="3" fill="none" stroke="#e99d7d"/>
+<text x="264" y="168" fill="#fff0e7" font-size="16" font-weight="500">Support &amp; FAQs</text>
+<rect x="23" y="218" width="427" height="40" rx="9" fill="#503a31"/>
+<text x="38" y="244" fill="#fff0e7" font-size="16" font-weight="650">Then build your core product</text>
+<rect x="488" y="1" width="471" height="278" rx="18" fill="#192d25" stroke="#375f4b"/>
+<text x="510" y="40" fill="#e7f9ef" font-size="25" font-weight="700">With Foundation</text>
+<rect x="510" y="73" width="427" height="93" rx="12" fill="#a5e1be"/>
+<text x="528" y="128" fill="#123527" font-size="26" font-weight="720">Build your core product</text>
+<path d="M512 196l5 5 9 -10" fill="none" stroke="#a5e1be" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="535" y="202" fill="#e7f9ef" font-size="17" font-weight="650">Foundation supplies the shared pieces</text>
+<text x="535" y="227" fill="#b8deca" font-size="15" font-weight="400">Registration, billing, profiles, attribution,</text>
+<text x="535" y="247" fill="#b8deca" font-size="15" font-weight="400">admin panel, and support.</text>
+</g>
+</svg>

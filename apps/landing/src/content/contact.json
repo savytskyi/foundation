@@ -1,0 +1,34 @@
+{
+  "seo": {
+    "title": "Contact",
+    "description": "Get in touch about setup, integrations, or support.",
+    "canonicalPath": "/contact"
+  },
+  "title": "Get in touch",
+  "description": "Questions about the product, your account or billing? Write to us.",
+  "form": {
+    "enabled": true,
+    "nameLabel": "Your name",
+    "emailLabel": "Email",
+    "messageLabel": "How can we help?",
+    "submitText": "Send message",
+    "successRedirect": "/thank-you",
+    "disabledText": "Please write to us at the email address on this page.",
+    "sendingLabel": "Sending...",
+    "messages": {
+      "success": "Thanks! Your message was sent.",
+      "invalidEmail": "Please enter a valid email address.",
+      "failure": "We could not send your message right now. Please try again in a moment."
+    }
+  },
+  "details": [
+    {
+      "label": "Response time",
+      "value": "Placeholder: say how fast you usually answer"
+    },
+    {
+      "label": "Timezone",
+      "value": "Placeholder: say when you are available"
+    }
+  ]
+}

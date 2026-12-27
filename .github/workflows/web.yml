@@ -1,0 +1,74 @@
+name: Web
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/web/**'
+      - 'packages/contracts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+      - '.github/workflows/web.yml'
+  pull_request:
+    paths:
+      - 'apps/web/**'
+      - 'packages/contracts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+      - '.github/workflows/web.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VITE_API_BASE_URL: https://api.example.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci -w apps/web
+      - run: npm run lint -w apps/web
+      - run: npm run typecheck -w apps/web
+      - name: Web coverage
+        run: |
+          set -o pipefail
+          npm run coverage -w apps/web 2>&1 | tee web-coverage.log
+      - name: Keep coverage diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-coverage-diagnostics
+          path: |
+            web-coverage.log
+            apps/web/coverage/coverage-summary.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - run: npm run build -w apps/web
+      - run: npm audit --omit=dev --audit-level=high -w apps/web
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci -w apps/web
+      - run: npx playwright install --with-deps --only-shell chromium
+        working-directory: apps/web
+      - run: npm run test:e2e -w apps/web

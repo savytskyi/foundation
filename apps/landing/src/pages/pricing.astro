@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import PricingCard from "../components/PricingCard.astro";
+import { pricing } from "../lib/content";
+
+// Edit plans, prices and catalogue ids in src/content/pricing.json.
+---
+
+<BaseLayout {...pricing.seo}>
+  <section
+    class="section-space"
+    data-track-view="pricing_page"
+  >
+    <div class="container-shell">
+      <SectionHeading level="h1" eyebrow={pricing.eyebrow} title={pricing.title} description={pricing.description} align="center" />
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {pricing.plans.map((plan) => <PricingCard headingLevel="h2" plan={plan} featuredLabel={pricing.featuredLabel} />)}
+      </div>
+      <p class="mt-8 text-center text-sm text-slate-600">{pricing.note}</p>
+    </div>
+  </section>
+</BaseLayout>

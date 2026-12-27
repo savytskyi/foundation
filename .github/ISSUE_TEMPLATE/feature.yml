@@ -1,0 +1,10 @@
+name: Suggestion
+description: Something the template should do
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Which problem would it solve, and for whom?
+      description: This is a template. Things that most products need fit best.
+    validations:
+      required: true

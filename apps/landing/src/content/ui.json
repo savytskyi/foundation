@@ -1,0 +1,72 @@
+{
+  "emailCaptureSuccessBadge": "All set",
+  "consent": {
+    "title": "Your privacy choices",
+    "description": "We would like to use optional analytics and marketing tools. Nothing optional runs unless you agree.",
+    "manageLabel": "Manage settings",
+    "acceptLabel": "Allow all",
+    "declineLabel": "Only essential",
+    "saveLabel": "Save choices",
+    "analyticsTitle": "Analytics",
+    "analyticsDescription": "Measure visits, clicks and errors to improve the site.",
+    "marketingTitle": "Marketing",
+    "marketingDescription": "Measure our ads with Meta, Google and LinkedIn tags.",
+    "privacyLabel": "Privacy Policy",
+    "preferencesLabel": "Privacy settings",
+    "eyebrow": "Privacy",
+    "closeLabel": "Close privacy settings",
+    "essentialTitle": "Essential",
+    "essentialDescription": "Needed for the page to work and to remember your privacy choice.",
+    "essentialStatus": "Always on"
+  },
+  "emailCapture": {
+    "emailLabel": "Email address",
+    "sendingLabel": "Sending..."
+  },
+  "notFound": {
+    "seo": {
+      "title": "Page not found",
+      "description": "The page you requested could not be found.",
+      "canonicalPath": "/404"
+    },
+    "eyebrow": "404",
+    "title": "We could not find that page.",
+    "description": "The address may be wrong, or the page may have moved.",
+    "primaryCta": {
+      "label": "Go home",
+      "href": "/"
+    },
+    "secondaryCta": {
+      "label": "View pricing",
+      "href": "/pricing"
+    }
+  },
+  "thankYou": {
+    "seo": {
+      "title": "Thank you",
+      "description": "Thanks for reaching out or joining the list.",
+      "canonicalPath": "/thank-you"
+    },
+    "eyebrow": "Success",
+    "title": "You are all set. Thank you.",
+    "description": "We received your submission. If you reached out, we will be in touch soon. If you joined the list, you are on it.",
+    "primaryCta": {
+      "label": "Back to home",
+      "href": "/"
+    },
+    "secondaryCta": {
+      "label": "Need help?",
+      "href": "/contact"
+    }
+  },
+  "forms": {
+    "errorTitle": "Unable to submit",
+    "backLabel": "Go back",
+    "unavailable": "This form is not available.",
+    "refused": "We could not process this request.",
+    "invalidBody": "Invalid request body.",
+    "invalidName": "Please enter your name.",
+    "invalidMessage": "Please enter a message of at most 5000 characters.",
+    "tooManyAttempts": "Too many attempts. Please wait a few minutes and try again."
+  }
+}

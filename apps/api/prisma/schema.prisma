@@ -1,0 +1,616 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum AdminRole {
+  SUPPORT
+  BILLING
+  SUPER_ADMIN
+}
+
+enum DeviceType {
+  IOS
+  ANDROID
+  WEB
+}
+
+enum PushTokenType {
+  FCM
+  APNS_VOIP
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELED
+  EXPIRED
+  PAST_DUE
+  TRIALING
+}
+
+enum SubscriptionProvider {
+  ADMIN
+  STRIPE
+  APPLE
+  GOOGLE
+}
+
+enum SubscriptionInterval {
+  MONTH
+  YEAR
+}
+
+enum TransactionStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+enum TransactionType {
+  CHARGE
+  REFUND
+}
+
+enum PaymentMethodType {
+  CARD
+  BANK_ACCOUNT
+}
+
+enum WebhookEventStatus {
+  PROCESSING
+  PROCESSED
+  FAILED
+}
+
+enum RequestStatus {
+  PROCESSING
+  PROCESSED
+  FAILED
+}
+
+enum CallStatus {
+  RINGING
+  ACTIVE
+  ENDED
+  DECLINED
+  MISSED
+  CANCELED
+}
+
+enum CallParticipantStatus {
+  INVITED
+  ACCEPTED
+  DECLINED
+  LEFT
+  MISSED
+}
+
+model User {
+  id          String  @id @default(uuid())
+  email       String? @unique
+  phoneNumber String? @unique
+
+  // Social Auth fields
+  googleId   String? @unique
+  appleId    String? @unique
+  facebookId String? @unique
+
+  name      String
+  bio       String?   @db.Text
+  birthdate DateTime?
+
+  passwordHash     String?
+  profilePhotoUrl  String?
+  stripeCustomerId String? @unique
+  paymentDefaultRevision Int @default(0)
+  emailVerified   Boolean   @default(false)
+  emailVerifiedAt DateTime?
+  tokenVersion    Int       @default(0)
+
+  // Add credits directly to user model - simpler and more efficient
+  credits Int @default(0)
+
+  status   UserStatus @default(ACTIVE)
+  isStaff  Boolean    @default(false)
+  isActive Boolean    @default(true)
+  adminRole       AdminRole?
+  adminMfaEnabled Boolean    @default(false)
+  adminMfaSecret  String?
+  // Time step of the last accepted TOTP code: a used code cannot sign in again
+  adminMfaLastStep Int?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  lastSeenAt DateTime?
+  isDeleted Boolean   @default(false)
+  deletedAt DateTime?
+  // Where the user came from. Holds only what the consent below allows.
+  attribution Json?
+  // Null: never asked, which counts as no consent
+  analyticsConsent Boolean?
+  marketingConsent Boolean?
+  consentUpdatedAt DateTime?
+
+  // Relations
+  pushTokens       DevicePushToken[]
+  subscriptions    Subscription[]
+  transactions     Transaction[]
+  paymentMethods   PaymentMethod[]
+  oneTimePurchases OneTimePurchase[]
+  nativeCheckoutAttempts NativeCheckoutAttempt[]
+
+  // Add relations
+  supportRequests SupportRequest[]
+
+  // Chat relations
+  chatRoomParticipants ChatRoomParticipant[]
+  sentChatMessages    ChatMessage[]
+
+  // Call relations
+  callParticipants CallParticipant[]
+  createdCalls     CallSession[] @relation("CallCreator")
+
+  // Admin audit relations
+  adminAuditLogs         AdminAuditLog[] @relation("AdminAuditActor")
+  targetedAdminAuditLogs AdminAuditLog[] @relation("AdminAuditTarget")
+}
+
+model AdminAuditLog {
+  id           String   @id @default(uuid())
+  actorUserId  String?
+  targetUserId String?
+  action       String
+  details      Json?
+  // Set for grants: one request is carried out once
+  requestId    String?
+  ipAddress    String?
+  userAgent    String?
+  createdAt    DateTime @default(now())
+
+  actor  User? @relation("AdminAuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  target User? @relation("AdminAuditTarget", fields: [targetUserId], references: [id], onDelete: SetNull)
+
+  @@unique([actorUserId, requestId])
+  @@index([actorUserId, createdAt])
+  @@index([targetUserId, createdAt])
+  @@index([action, createdAt])
+}
+
+model DevicePushToken {
+  id               String     @id @default(uuid())
+  userId           String
+  token            String
+  pushType         PushTokenType @default(FCM)
+  pollsCallStatus  Boolean @default(false)
+  deviceIdentifier String?
+  deviceName       String?
+  deviceType       DeviceType
+  isActive         Boolean    @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, token, pushType])
+}
+
+model SubscriptionPlan {
+  offerRevision Int @default(1)
+  id          String               @id @default(uuid())
+  name        String
+  description String?
+  priceCents  Int
+  currency    String               @default("USD")
+  interval    SubscriptionInterval
+
+  // Provider-specific IDs
+  stripePriceId   String? @unique
+  appleProductId  String? @unique
+  googleProductId String? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  acceptedOffer Json?
+  id       String               @id @default(uuid())
+  userId   String
+  planId   String
+  status   SubscriptionStatus   @default(ACTIVE)
+  provider SubscriptionProvider
+
+  // Provider-specific IDs
+  stripeSubscriptionId       String? @unique
+  appleOriginalTransactionId String? @unique
+  googlePurchaseToken        String? @unique
+  googleCurrentOrderId       String?
+
+  currentPeriodStart DateTime?
+  currentPeriodEnd   DateTime?
+  canceledAt         DateTime?
+  // Time of the newest provider event applied, so late events are ignored
+  lastProviderEventAt DateTime?
+  attribution        Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan         SubscriptionPlan @relation(fields: [planId], references: [id], onDelete: Restrict)
+  transactions Transaction[]
+
+  @@index([userId, status])
+  @@index([planId])
+}
+
+model PaymentMethod {
+  id       String            @id @default(uuid())
+  userId   String
+  type     PaymentMethodType
+  provider String            @default("stripe")
+
+  // For Stripe
+  stripePaymentMethodId String? @unique
+
+  // For displaying to the user
+  last4    String?
+  expMonth Int?
+  expYear  Int?
+  brand    String?
+
+  isDefault Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@index([userId])
+}
+
+model Transaction {
+  stripeRefundedAmountCents Int?
+  stripeDisputeLosses Json?
+  paymentAccessRevoked Boolean @default(false)
+  id              String  @id @default(uuid())
+  userId          String
+  subscriptionId  String?
+  paymentMethodId String?
+
+  amountCents Int
+  amountVerified Boolean @default(true)
+  currency    String               @default("USD")
+  status      TransactionStatus
+  type        TransactionType      @default(CHARGE)
+  provider    SubscriptionProvider
+
+  // Provider-specific IDs
+  stripePaymentIntentId String?
+  stripeInvoiceId       String?
+  appleTransactionId    String?
+  googleOrderId         String?
+  storePeriodEnd        DateTime?
+  attribution           Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscription  Subscription?  @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  paymentMethod PaymentMethod? @relation(fields: [paymentMethodId], references: [id], onDelete: SetNull)
+
+  @@unique([provider, type, stripePaymentIntentId])
+  @@unique([provider, type, stripeInvoiceId])
+  @@unique([provider, type, appleTransactionId])
+  @@unique([provider, type, googleOrderId])
+  @@index([userId, createdAt])
+  @@index([subscriptionId, createdAt])
+}
+
+model Product {
+  offerRevision Int @default(1)
+  id          String  @id @default(uuid())
+  name        String
+  description String?
+  priceCents  Int
+  currency    String  @default("USD")
+
+  // More flexible approach - not tied to specific product types
+  isConsumable Boolean @default(true)
+  legacyPurchaseEffect Boolean @default(false)
+
+  // Generic value field that can represent credits, features, etc.
+  value Int @default(0) // For credits this is credit amount, for other products it could be feature flags, etc.
+
+  // Optional metadata for complex products
+  metadata Json? // Can store any additional product-specific data
+
+  // Provider-specific IDs
+  appleProductId    String? @unique
+  googleProductId    String? @unique
+  stripeProductId String? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  purchases OneTimePurchase[]
+}
+
+model NativeCheckoutAttempt {
+  id            String               @id @default(uuid())
+  userId        String
+  provider      SubscriptionProvider
+  kind          String
+  catalogId     String
+  storeSku      String
+  storeReference String?
+  acceptedOffer Json
+  createdAt     DateTime             @default(now())
+  user          User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model OneTimePurchase {
+  googleCompletedAt DateTime?
+  lastStoreReversalAt DateTime?
+  stripeRefundedAmountCents Int?
+  stripeDisputeLosses Json?
+  paymentAccessRevoked Boolean @default(false)
+  acceptedOffer Json?
+  amountVerified Boolean @default(true)
+  id        String @id @default(uuid())
+  userId    String
+  productId String
+
+  amountCents Int
+  currency    String               @default("USD")
+  status      TransactionStatus
+  // Cumulative amount returned to the customer (partial refunds keep SUCCEEDED)
+  refundedAmountCents Int @default(0)
+  provider    SubscriptionProvider
+
+  // Actual balance effects. Null identifies historical purchases with no reliable snapshot.
+  awaitingFulfillment Boolean @default(false)
+  grantedCredits     Int?
+  reversedCredits    Int?
+  grantedPremiumPack Boolean?
+  grantedFeatureKey  String?
+
+  // Provider-specific IDs
+  stripePaymentIntentId String?
+  appleTransactionId    String?
+  googleOrderId         String?
+
+  // IAP receipt data for verification
+  iapReceiptData String?
+  attribution    Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([provider, stripePaymentIntentId])
+  @@unique([provider, appleTransactionId])
+  @@unique([provider, googleOrderId])
+  @@unique([provider, iapReceiptData])
+  @@index([userId, createdAt])
+  @@index([productId])
+}
+
+model ProcessedWebhookEvent {
+  claimToken String?
+  id           String             @id @default(uuid())
+  provider     SubscriptionProvider
+  eventId      String
+  eventType    String
+  status       WebhookEventStatus @default(PROCESSING)
+  errorMessage String?            @db.Text
+  processedAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([provider, eventId])
+  @@index([provider, status])
+  @@index([createdAt])
+}
+
+model StripeSubscriptionRequest {
+  acceptedOffer Json?
+  id                   String        @id @default(uuid())
+  userId               String
+  requestId            String
+  planId               String
+  paymentMethodId      String
+  status               RequestStatus @default(PROCESSING)
+  stripeSubscriptionId String?
+  subscriptionId       String?
+  errorMessage         String?       @db.Text
+  processedAt          DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, requestId])
+  @@index([stripeSubscriptionId])
+  @@index([userId, status])
+  @@index([createdAt])
+}
+
+model StripeOneTimePurchaseRequest {
+  acceptedOffer Json?
+  id                    String        @id @default(uuid())
+  userId                String
+  requestId             String
+  productId             String
+  paymentMethodId       String
+  amountCents           Int
+  currency              String        @default("USD")
+  productName           String
+  status                RequestStatus @default(PROCESSING)
+  stripePaymentIntentId String?
+  purchaseId            String?
+  errorMessage          String?       @db.Text
+  processedAt           DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, requestId])
+  @@index([stripePaymentIntentId])
+  @@index([purchaseId])
+  @@index([userId, status])
+  @@index([createdAt])
+}
+
+model SupportRequest {
+  id          String  @id @default(uuid())
+  userId      String
+  title       String
+  email       String
+  description String  @db.Text
+  isBugReport Boolean @default(false)
+  status      String  @default("OPEN") // OPEN, IN_PROGRESS, RESOLVED
+
+  notificationAttempts Int       @default(0)
+  nextNotificationAt   DateTime?
+  notificationSentAt   DateTime?
+  notificationLeaseUntil DateTime?
+  notificationFailedAt   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([nextNotificationAt])
+  @@index([userId])
+}
+
+model FAQ {
+  id        String  @id @default(uuid())
+  question  String
+  answer    String  @db.Text
+  category  String?
+  sortOrder Int     @default(0)
+  isActive  Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model EmailVerification {
+  id        String   @id @default(uuid())
+  userId    String
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  isUsed    Boolean  @default(false)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model ChatRoom {
+  id        String   @id @default(uuid())
+  directKey String?  @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  participants ChatRoomParticipant[]
+  messages     ChatMessage[]
+}
+
+model ChatRoomParticipant {
+  id        String   @id @default(uuid())
+  roomId    String
+  userId    String
+  createdAt DateTime @default(now())
+
+  room ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId])
+  @@index([userId])
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  roomId    String
+  senderId  String
+  content   String   @db.Text
+  requestId String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  room   ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  sender User     @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, createdAt, id])
+  @@unique([roomId, senderId, requestId])
+}
+
+model CallSession {
+  id          String     @id @default(uuid())
+  roomName    String     @unique
+  createdById String
+  isVideo     Boolean    @default(true)
+  status      CallStatus @default(RINGING)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  startedAt   DateTime?
+  endedAt     DateTime?
+
+  participants CallParticipant[]
+  createdBy    User @relation("CallCreator", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+}
+
+model CallParticipant {
+  id        String                 @id @default(uuid())
+  callId    String
+  userId    String
+  status    CallParticipantStatus  @default(INVITED)
+  joinedAt  DateTime?
+  leftAt    DateTime?
+  createdAt DateTime               @default(now())
+  updatedAt DateTime               @updatedAt
+
+  call CallSession @relation(fields: [callId], references: [id], onDelete: Cascade)
+  user User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([callId, userId])
+  @@index([userId, status])
+}

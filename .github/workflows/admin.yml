@@ -1,0 +1,46 @@
+name: Admin
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/admin/**'
+      - 'packages/contracts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+      - '.github/workflows/admin.yml'
+  pull_request:
+    paths:
+      - 'apps/admin/**'
+      - 'packages/contracts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+      - '.github/workflows/admin.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci -w apps/admin
+      - run: npm run lint -w apps/admin
+      - run: npm run typecheck -w apps/admin
+      - run: npm run coverage -w apps/admin
+      - run: npm run build -w apps/admin
+        env:
+          VITE_API_BASE_URL: https://api.example.com
+      - run: npm audit --omit=dev -w apps/admin
+# The browser tests of the panel need the API, see integration.yml.

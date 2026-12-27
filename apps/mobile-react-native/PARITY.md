@@ -1,0 +1,10 @@
+# Foundation mobile parity checklist
+
+The shared scope is iOS and Android phones and tablets. Flutter can also target web and desktop. The developer component galleries illustrate framework-specific controls and can differ.
+
+- **Accounts** — Registration, credential and configured provider sign-in, email verification, password recovery, SMS verification, offline session restoration, logout, and account turnover. Check delayed replies after logout and reauthentication, including when the account ID stays the same.
+- **Profile and settings** — Profile and photo, verification history, privacy choices, FAQ, support and bug reports, legal documents and retry, and permanent account deletion. Check provider-specific billing reminders and registration document access while signed out.
+- **Billing** — Plan and product availability, saved cards and SetupIntent recovery, Stripe first invoice and entitlement, subscriptions, purchases, credit balances, and purchase restoration. Exercise missing keys and listings, pending settlement, wrong-account receipts, failed payments, and repeated attempts.
+- **Messaging and calls** — Conversation history, stable cursor paging, read receipts, ambiguous send retry, realtime fallback, call permissions, and incoming server deadlines. Check late delivery, server termination, foreground/background transitions, and account turnover.
+- **Navigation and configuration** — Test cold, warm, and pending signed-out links, phone and tablet navigation, feature flags, and HTTPS API bases with a reverse-proxy prefix. Unsupported links should leave the current or pending destination alone.
+- **Verification** — Run both mobile suites, review coverage output and enforce the React Native coverage thresholds, the API contract and database tests, and both native builds. Repeat the main journeys against the same local fixture and compare normalized API operations and resulting state. Record configured provider delivery separately. [React Native device tests](DEVICE_TESTS.md)

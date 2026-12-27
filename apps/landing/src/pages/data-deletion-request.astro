@@ -1,0 +1,16 @@
+---
+import LegalPage from "../components/LegalPage.astro";
+import { legal, site } from "../lib/content";
+---
+
+<LegalPage document={legal.dataDeletion}>
+  <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+    <p class="text-sm leading-relaxed text-slate-700">{legal.dataDeletion.requestText}</p>
+    <a
+      href={`mailto:${site.company.email}`}
+      class="mt-4 inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
+    >
+      {site.company.email}
+    </a>
+  </div>
+</LegalPage>

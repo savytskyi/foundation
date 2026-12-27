@@ -1,0 +1,22 @@
+---
+import type { AnalyticsConfig } from "../lib/analytics/config";
+import { getAppUrl } from "../lib/links";
+
+interface Props {
+  config: AnalyticsConfig;
+}
+
+const options = JSON.stringify({ config: Astro.props.config, appUrl: getAppUrl() });
+---
+
+<div hidden data-analytics-options={options}></div>
+
+<script>
+  import { startAnalyticsForPage } from "../lib/analytics/browser";
+
+  const element = document.querySelector<HTMLElement>("[data-analytics-options]");
+
+  if (element?.dataset.analyticsOptions) {
+    startAnalyticsForPage(JSON.parse(element.dataset.analyticsOptions));
+  }
+</script>

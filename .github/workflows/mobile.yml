@@ -1,0 +1,96 @@
+name: Flutter
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/mobile/**'
+      - 'packages/contracts/**'
+      - '.github/workflows/mobile.yml'
+  pull_request:
+    paths:
+      - 'apps/mobile/**'
+      - 'packages/contracts/**'
+      - '.github/workflows/mobile.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.6 # keep in step with apps/mobile/.fvmrc
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: dart analyze --fatal-infos
+      - run: flutter test
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.6 # keep in step with apps/mobile/.fvmrc
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      # The supported web target is JavaScript; the optional Wasm compatibility dry run is not a build gate.
+      - name: A release build must name its server
+        run: |
+          if flutter build web --release --no-wasm-dry-run; then
+            echo "Built without API_BASE_URL"; exit 1
+          fi
+      - name: Compile Flutter web with Google sign-in enabled
+        run: >-
+          flutter build web --release --no-wasm-dry-run
+          --dart-define=API_BASE_URL=https://api.example.com
+          --dart-define=GOOGLE_WEB_CLIENT_ID=example.apps.googleusercontent.com
+      - run: flutter build apk --release --dart-define=API_BASE_URL=https://api.example.com
+
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.6 # keep in step with apps/mobile/.fvmrc
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Verify the locked CocoaPods installation
+        run: |
+          flutter build ios --release --no-codesign --config-only --dart-define=API_BASE_URL=https://api.example.com
+          git diff --exit-code -- ios/Podfile.lock
+          pod install --project-directory=ios --deployment --no-repo-update
+      - run: flutter build ios --release --no-codesign --dart-define=API_BASE_URL=https://api.example.com
+      - run: git diff --exit-code -- ios/Podfile.lock

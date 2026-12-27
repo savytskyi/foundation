@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ContentImage from "../components/ContentImage.astro";
+import { about } from "../lib/content";
+
+// Update company story and values in src/content/about.json.
+---
+
+<BaseLayout {...about.seo}>
+  <section class="section-space">
+    <div class="container-shell space-y-10">
+      <SectionHeading level="h1" title={about.title} description={about.intro} />
+      <div class="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-start">
+        <div class="surface-card rounded-3xl p-7">
+          <h2 class="text-2xl font-semibold text-slate-900">{about.mission.title}</h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-600">{about.mission.text}</p>
+          <div class="mt-7 grid gap-4 sm:grid-cols-3">
+            {
+              about.values.map((value) => (
+                <article class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                  <h3 class="text-sm font-semibold text-slate-900">{value.title}</h3>
+                  <p class="mt-2 text-sm text-slate-600">{value.description}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+        <ContentImage
+          name={about.teamImage.image}
+          alt={about.teamImage.imageAlt}
+          sizes="(min-width: 1024px) 510px, 100vw"
+          class="surface-card h-full min-h-72 w-full rounded-3xl object-cover"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

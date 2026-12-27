@@ -1,0 +1,8 @@
+{
+  "name": "@saas-template/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "What the API promises its clients, as plain JSON for TypeScript and Dart",
+  "files": ["client-contract.json", "response-fixtures.json", "openapi.json"]
+}

@@ -1,0 +1,78 @@
+# Each application has its own .gitignore as well.
+node_modules/
+coverage/
+dist/
+build/
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.tsbuildinfo
+.cache/
+.vercel/
+test-results/
+playwright-report/
+
+# Settings and keys
+.env
+.env.*
+!.env.example
+!/apps/api/.env.test
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+google-services.json
+GoogleService-Info.plist
+key.properties
+*service-account*.json
+*serviceAccount*.json
+!**/__tests__/fixtures/service-account.json
+
+# Local tooling, configuration, and notes
+.agents/
+.codex/
+.aws/
+*.local.md
+*.local.properties
+*.local.xcconfig
+*.dump
+*.sql.gz
+
+# Generated tool state and native builds
+.astro/
+.dart_tool/
+.fvm/
+.gradle/
+Pods/
+DerivedData/
+xcuserdata/
+*.apk
+*.aab
+*.ipa
+*.xcarchive/
+*.xcresult/
+
+# Local databases and credentials
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+.npmrc
+
+# Local verification and development artifacts
+/docs/react-native-parity/
+/apps/mobile-react-native/ACCEPTANCE.md
+/apps/mobile-react-native/DEVICE_ACCEPTANCE.md
+/apps/mobile-react-native/evidence/
+/apps/api/src/generated/prisma/
+
+# Local assistant state
+.claude/
+.serena/

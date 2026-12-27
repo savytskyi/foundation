@@ -1,0 +1,6 @@
+include: ../analysis_options.yaml
+
+linter:
+  rules:
+    # Tests read JSON that they wrote themselves.
+    avoid_dynamic_calls: false

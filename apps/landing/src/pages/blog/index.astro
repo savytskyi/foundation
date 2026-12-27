@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import BlogCard from "../../components/BlogCard.astro";
+import { getPosts } from "../../lib/blog";
+import { blog } from "../../lib/content";
+
+// Add or edit posts in src/content/blog/*.md.
+const posts = await getPosts();
+---
+
+<BaseLayout {...blog.seo}>
+  <section class="section-space">
+    <div class="container-shell">
+      <SectionHeading level="h1" {...blog.index} />
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => <BlogCard headingLevel="h2" post={post} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

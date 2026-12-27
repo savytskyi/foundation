@@ -1,0 +1,80 @@
+---
+import { navigation, site } from "../lib/content";
+
+const year = new Date().getFullYear();
+const { email, name: companyName } = site.company;
+---
+
+<footer class="pb-10 pt-14">
+  <div class="container-shell">
+    <div class="surface-card editorial-card space-y-10 p-8 sm:p-10">
+      <div class="grid gap-10 md:grid-cols-[1.2fr_2fr]">
+        <div class="space-y-4">
+          <a
+            href="/"
+            class="text-2xl font-semibold tracking-[-0.06em] text-slate-950"
+            data-track="footer_link_clicked"
+            data-track-location="footer_brand"
+          >
+            {site.name}
+          </a>
+          <p class="max-w-md text-sm leading-relaxed text-slate-600">{site.description}</p>
+          <p class="text-sm text-slate-600">{site.footer.disclaimer}</p>
+          {
+            site.social.length > 0 && (
+              <ul class="flex flex-wrap gap-4">
+                {site.social.map((item) => (
+                  <li>
+                    <a href={item.href} rel="me noopener" class="text-sm font-medium text-slate-600 transition hover:text-slate-950" data-track="footer_link_clicked" data-track-location="footer_social">
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+
+        <nav class="grid gap-8 sm:grid-cols-3" aria-label={site.navigation.footerAriaLabel}>
+          {
+            Object.entries(navigation.footer).map(([key, group]) => (
+              <div>
+                <h2 class="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-slate-600">{group.title}</h2>
+                <ul class="space-y-2">
+                  {group.items.map((item) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        class="text-sm font-medium text-slate-600 transition hover:text-slate-950"
+                        data-track="footer_link_clicked"
+                        data-track-location={`footer_${key}`}
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-3 border-t border-slate-200/80 pt-6 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; {year} {companyName}. {site.footer.copyrightSuffix}</p>
+        <p>
+          {site.footer.contactPrompt}
+          {" "}
+          <a
+            href={`mailto:${email}`}
+            class="font-semibold text-slate-700 hover:text-slate-950"
+            data-track="footer_link_clicked"
+            data-track-location="footer_contact"
+          >
+            {email}
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,17 @@
+# Read by the "Secrets" workflow. Lists exact fake values, not folders, so that a real key in a test is still found.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake values in tests, and checksums of CocoaPods"
+paths = ['''(^|/)Podfile\.lock$''']
+regexTarget = "secret"
+regexes = [
+  '''^-----BEGIN PRIVATE KEY-----(\\n|\\\\n)(TEST|TEST_KEY|CAMEL|abc123)(\\n|\\\\n)''',
+  '''^k3J9vQ7xT2mW8pL5nR4sB6yH1dF0gZcA$''',
+  '''^Zq8Wn4Xe7Rb2Tm9Yv5Uc1Ik6Op3Lj0Hs$''',
+  '''^Mb5Nv8Cx2Zl7Kj4Hg9Fd1Sa6Pq3Wo0Eu$''',
+  '''^seti_123_secret_456$''',
+  '''^integration-test-encryption-key-0123456789$''',
+  '''^GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ$''',
+]

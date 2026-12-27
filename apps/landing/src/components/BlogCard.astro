@@ -1,0 +1,62 @@
+---
+import ContentImage from "./ContentImage.astro";
+import { blog } from "../lib/content";
+import { formatDate, getPostPath, type BlogPost } from "../lib/blog";
+
+interface Props {
+  headingLevel?: "h2" | "h3";
+  post: BlogPost;
+  cardHeight?: "default" | "tall";
+}
+
+const { headingLevel: Heading = "h3", post, cardHeight = "default" } = Astro.props;
+
+const { title, description, image, imageAlt, pubDate, tags } = post.data;
+const href = getPostPath(post);
+---
+
+<article class="surface-card editorial-card p-4 sm:p-5">
+  {/* The title below links to the same page, so keyboards and screen readers skip this link. */}
+  <a
+    href={href}
+    aria-hidden="true"
+    tabindex="-1"
+    class="group block overflow-hidden rounded-2xl"
+    data-track="blog_post_clicked"
+    data-track-location="blog_card_image"
+  >
+    <ContentImage
+      name={image}
+      alt={imageAlt}
+      sizes="(min-width: 768px) 640px, 100vw"
+      class:list={[
+        "w-full rounded-2xl object-cover transition duration-300 group-hover:scale-[1.02]",
+        cardHeight === "tall" ? "h-72 sm:h-88" : "h-52 sm:h-60",
+      ]}
+    />
+  </a>
+  <div class="mt-5 space-y-3">
+    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-700">{formatDate(pubDate, "short")}</p>
+    <Heading class="title-bubble text-2xl leading-[1.02] text-slate-950">
+      <a
+        href={href}
+        class="transition hover:text-primary"
+        data-track="blog_post_clicked"
+        data-track-location="blog_card_title"
+      >
+        {title}
+      </a>
+    </Heading>
+    <p class="line-clamp-3 text-sm leading-relaxed text-slate-700 sm:text-base">{description}</p>
+    {tags.length > 0 && <p class="text-xs font-medium uppercase tracking-[0.12em] text-slate-700">{tags.slice(0, 3).join(" · ")}</p>}
+    <a
+      href={href}
+      aria-label={`${blog.card.readLabel}: ${title}`}
+      class="action-button action-button--light action-button--compact"
+      data-track="blog_post_clicked"
+      data-track-location="blog_card_cta"
+    >
+      {blog.card.readLabel}
+    </a>
+  </div>
+</article>

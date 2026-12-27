@@ -1,0 +1,13 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.mocks.dart"
+
+linter:
+  rules:
+    # A forgotten await hides errors; a kept subscription outlives its screen.
+    unawaited_futures: true
+    cancel_subscriptions: true
+    # Calls on unchecked JSON fail with a type error in front of the user.
+    avoid_dynamic_calls: true

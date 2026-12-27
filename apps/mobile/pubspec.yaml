@@ -1,0 +1,97 @@
+name: flutter_app
+description: "SaaS starter app: accounts, subscriptions, store, chat and calls."
+publish_to: 'none'
+version: 0.1.0+3
+
+environment:
+  sdk: ^3.11.0
+  flutter: '>=3.41.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  app_links: ^6.4.0
+  appsflyer_sdk: ^6.17.9
+  crypto: ^3.0.6
+  cupertino_icons: ^1.0.8
+  device_info_plus: ^11.4.0
+  facebook_app_events: ^0.19.7
+  firebase_analytics: ^11.4.5
+  firebase_core: ^3.14.0
+  firebase_messaging: ^15.2.7
+  flutter_facebook_auth: ^7.1.2
+  flutter_local_notifications: ^19.1.0
+  flutter_secure_storage: ^10.3.4
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+  # From 12.5 on, Stripe's Android SDK needs Kotlin 2.2, which posthog_flutter 4
+  # and sentry_flutter 8 do not build with. Update these together.
+  flutter_stripe: '>=12.4.0 <12.5.0'
+  flutter_stripe_web: '>=7.4.0 <7.5.0'
+  stripe_android: '>=12.4.0 <12.5.0'
+  stripe_ios: '>=12.4.0 <12.5.0'
+  stripe_platform_interface: '>=12.4.0 <12.5.0'
+  google_sign_in: ^6.3.0
+  google_sign_in_platform_interface: ^2.5.0
+  google_sign_in_web: ^0.12.4+4
+  go_router: ^15.1.1
+  http: ^1.3.0
+  image_picker: ^1.1.2
+  in_app_purchase: ^3.2.3
+  in_app_purchase_android: ^0.4.0+1
+  in_app_purchase_platform_interface: ^1.4.0
+  in_app_purchase_storekit: ^0.4.8+1
+  intl: ^0.20.2
+  path: ^1.8.3
+  mixpanel_flutter: ^2.4.1
+  package_info_plus: ^8.3.0
+  phone_form_field: ^10.0.6
+  posthog_flutter: ^4.11.0
+  pubnub: ^4.0.0
+  livekit_client: ^2.0.4
+  flutter_callkit_incoming: ^2.0.4+1
+  permission_handler: ^11.4.0
+  sentry_flutter: ^8.14.1
+  sign_in_with_apple: ^7.0.1
+  shared_preferences: ^2.5.3
+  url_launcher: ^6.3.1
+  webview_flutter: ^4.13.0
+
+  macos_ui: ^2.1.10
+  bitsdojo_window: ^0.1.6
+  flutter_acrylic: ^1.1.4
+
+dev_dependencies:
+  package_info_plus_platform_interface: ^3.2.0
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  build_runner: ^2.4.15
+  flutter_launcher_icons: ^0.14.3
+  flutter_lints: ^5.0.0
+  mocktail: ^1.0.3
+  mockito: ^5.4.4
+  bloc_test: ^9.1.7
+  fake_async: ^1.3.3
+  firebase_core_platform_interface: ^5.0.0
+  firebase_messaging_platform_interface: ^4.6.7
+  permission_handler_platform_interface: ^4.3.0
+  plugin_platform_interface: ^2.1.8
+  shared_preferences_platform_interface: ^2.4.1
+  sign_in_with_apple_platform_interface: ^2.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+   - assets/
+   - assets/images/
+
+flutter_launcher_icons:
+  remove_alpha_ios: true
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/app_icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#0C1E53"
+  adaptive_icon_foreground: "assets/app_icon.png"

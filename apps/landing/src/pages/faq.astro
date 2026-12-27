@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import FAQAccordion from "../components/FAQAccordion.astro";
+import CTABanner from "../components/CTABanner.astro";
+import { faq } from "../lib/content";
+---
+
+<BaseLayout {...faq.seo}>
+  <section class="section-space">
+    <div class="container-shell space-y-10">
+      <SectionHeading level="h1" title={faq.title} description={faq.description} align="center" />
+      <div class="mx-auto max-w-4xl">
+        <FAQAccordion items={faq.items} openLabel={faq.accordionOpenLabel} closeLabel={faq.accordionCloseLabel} />
+      </div>
+    </div>
+  </section>
+
+  <CTABanner
+    badgeLabel={faq.cta.badgeLabel}
+    title={faq.cta.title}
+    description={faq.cta.description}
+    primaryLabel={faq.cta.label}
+    primaryHref={faq.cta.href}
+    secondaryLabel={faq.cta.secondaryLabel}
+    secondaryHref={faq.cta.secondaryHref}
+  />
+</BaseLayout>
