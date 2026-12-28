@@ -193,20 +193,28 @@ function deleteCookies(pattern: RegExp) {
   }
 }
 
-function deletePostHogData() {
-  deleteCookies(POSTHOG_KEYS);
+// Browsers can deny each storage API independently. Keep cleaning the accessible ones.
+function tryCleanup(remove: () => void) {
   try {
-    for (const storage of [window.localStorage, window.sessionStorage]) {
-      Object.keys(storage).filter((key) => POSTHOG_KEYS.test(key)).forEach((key) => storage.removeItem(key));
-    }
+    remove();
   } catch {
-    // Storage is blocked, so nothing was stored.
+    // A blocked store must not interrupt startup or consent withdrawal.
+  }
+}
+
+function deletePostHogData() {
+  tryCleanup(() => deleteCookies(POSTHOG_KEYS));
+  for (const name of ['localStorage', 'sessionStorage'] as const) {
+    tryCleanup(() => {
+      const storage = window[name];
+      Object.keys(storage).filter((key) => POSTHOG_KEYS.test(key)).forEach((key) => storage.removeItem(key));
+    });
   }
 }
 
 function deleteFirebaseData() {
-  deleteCookies(/^_ga/);
-  FIREBASE_DATABASES.forEach((name) => window.indexedDB?.deleteDatabase(name));
+  tryCleanup(() => deleteCookies(/^_ga/));
+  FIREBASE_DATABASES.forEach((name) => tryCleanup(() => window.indexedDB?.deleteDatabase(name)));
 }
 
 /** Google's script keeps its visitor ID until the page is left, so it cannot start over for somebody else. */

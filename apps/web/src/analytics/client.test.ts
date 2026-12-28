@@ -40,6 +40,7 @@ const purchase = {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  deleteDatabase.mockReset();
   localStorage.clear();
   sessionStorage.clear();
   document.cookie.split('; ').forEach((cookie) => { document.cookie = `${cookie.split('=')[0]}=; Max-Age=0; path=/`; });
@@ -84,6 +85,25 @@ describe('before consent', () => {
     expect(Object.keys(localStorage)).toEqual(['mine']);
     expect(sessionStorage).toHaveLength(0);
     expect(deleteDatabase.mock.calls).toEqual([['firebase-installations-database'], ['firebase-heartbeat-database']]);
+  });
+
+  test('clears accessible storage even when the other store is blocked', async () => {
+    localStorage.setItem('ph_test_posthog', '1');
+    localStorage.setItem('mine', '1');
+    vi.spyOn(window, 'sessionStorage', 'get').mockImplementation(() => { throw new Error('blocked'); });
+    await openPage();
+    expect(Object.keys(localStorage)).toEqual(['mine']);
+    expectSilence();
+  });
+
+  test('continues cleanup when cookies and one database are blocked', async () => {
+    vi.spyOn(document, 'cookie', 'get').mockImplementation(() => { throw new Error('blocked'); });
+    deleteDatabase.mockImplementationOnce(() => { throw new Error('blocked'); });
+    sessionStorage.setItem('__ph_x', '1');
+    await openPage();
+    expect(sessionStorage).toHaveLength(0);
+    expect(deleteDatabase).toHaveBeenCalledWith('firebase-heartbeat-database');
+    expectSilence();
   });
 
   test('works where storage and databases are blocked', async () => {
