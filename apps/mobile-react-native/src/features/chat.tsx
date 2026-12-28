@@ -188,10 +188,14 @@ function Conversation({
     if (settings?.provider === "pubnub" && settings.pubnub) {
       try {
         const { subscribeKey, uuid, authKey, origin } = settings.pubnub;
+        // The API uses an absolute URL. The SDK supplies its own HTTPS scheme.
+        const host = origin
+          ? new URL(origin.includes("://") ? origin : "https://" + origin).host
+          : undefined;
         realtime = new PubNub({
           subscribeKey,
           userId: uuid,
-          ...(origin ? { origin } : {}),
+          ...(host ? { origin: host } : {}),
         });
         realtime.setToken(authKey);
         realtime.addListener({
