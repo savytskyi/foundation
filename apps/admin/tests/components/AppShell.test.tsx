@@ -53,6 +53,20 @@ describe('AppShell', () => {
     mocks.currentUser.value = adminUser;
   });
 
+  it('offers a keyboard shortcut to content and focuses it after navigation', async () => {
+    const user = userEvent.setup();
+    renderShell();
+    const main = screen.getByRole('main');
+    await user.tab();
+    const skip = screen.getByRole('link', { name: 'Skip to content' });
+    expect(skip).toHaveFocus();
+    expect(skip).toHaveAttribute('href', '#' + main.id);
+    await user.tab();
+    await user.keyboard('{Enter}');
+    expect(main).toHaveTextContent('Users child route');
+    expect(main).toHaveFocus();
+  });
+
   it('renders admin navigation, identity, and the active child route', async () => {
     renderShell();
 

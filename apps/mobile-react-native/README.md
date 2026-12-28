@@ -86,7 +86,7 @@ npm run coverage -w apps/mobile-react-native
 FOUNDATION_SANDBOX_URL=http://127.0.0.1:3000 npm run test:backend -w apps/mobile-react-native
 ```
 
-To run the mounted billing fixtures, start `npm run backend -w tests/integration` against the dedicated integration-test database. The command uses the fixture’s default ports.
+CI runs the mounted billing tests against the integration API during coverage. Local runs skip these four tests unless both fixture URLs are set. To include them, start `npm run backend -w tests/integration` against the dedicated integration-test database. The command uses the fixture’s default ports.
 
 ```sh
 FOUNDATION_PARITY_API_URL=http://127.0.0.1:3210 \

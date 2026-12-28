@@ -761,7 +761,7 @@ ecosystemTest(
     show(<SubscriptionsScreen />);
     const subscribe = await screen.findAllByRole(
       "button",
-      { name: "Subscribe" },
+      { name: "Subscribe", disabled: false },
       { timeout: 5000 },
     );
     fireEvent.press(subscribe[0]!);
