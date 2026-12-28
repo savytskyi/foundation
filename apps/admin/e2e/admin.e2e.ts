@@ -17,6 +17,11 @@ test('a new admin is promoted, enrolls, works and signs out', async ({ browser }
   await openSession(bossContext, await adminSession('admin@example.com'));
   const boss = await bossContext.newPage();
   await boss.goto('/users');
+  await expect(boss.getByLabel('Search users')).toBeVisible();
+  await boss.keyboard.press('Tab');
+  await expect(boss.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+  await boss.keyboard.press('Enter');
+  await expect(boss.getByRole('main')).toBeFocused();
   await boss.getByLabel('Search users').fill(person.email);
   await boss.getByRole('button', { name: 'Search' }).click();
   await boss.getByRole('link', { name: 'Newhire' }).click();
