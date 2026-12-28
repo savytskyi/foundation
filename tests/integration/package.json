@@ -11,7 +11,7 @@
   "scripts": {
     "test": "npm run check:contracts && npm run check:independence && npm run test:apps && npm run test:mobile",
     "check:contracts": "node scripts/check-contracts.mjs",
-    "check:independence": "node scripts/check-independence.mjs",
+    "check:independence": "node --test scripts/check-independence.test.mjs && node scripts/check-independence.mjs",
     "test:apps": "playwright test",
     "test:mobile": "node scripts/run-mobile.mjs",
     "test:production": "node scripts/run-production.mjs",
