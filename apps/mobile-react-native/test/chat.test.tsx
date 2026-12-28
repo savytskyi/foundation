@@ -7,6 +7,7 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react-native";
+import PubNub from "pubnub";
 import { Alert, AppState, Linking } from "react-native";
 import { config } from "../src/config";
 import { api } from "../src/api/operations";
@@ -350,47 +351,53 @@ test("chat routes the confirmed audio call and surfaces permission denial and a 
   }
 });
 
-test("backgrounding disconnects PubNub, and resuming catches up from the existing cursor", async () => {
-  chatSettings = {
-    provider: "pubnub",
-    pollIntervalMs: 1000,
-    pubnub: {
-      subscribeKey: "fixture",
-      uuid: customer.id,
-      authKey: "scoped",
-      origin: "ps.example.com",
-    },
-  };
-  let onState: (state: "active" | "background") => void = () => undefined;
-  const remove = jest.fn();
-  const subscription = jest
-    .spyOn(AppState, "addEventListener")
-    .mockImplementation((_event, callback) => {
-      onState = callback;
-      return { remove };
-    });
-  let missed = false;
-  respond = (url) => {
-    const after = url.searchParams.get("after");
-    if (after) {
-      cursors.push(after);
-      return Response.json(missed ? [item(2)] : []);
+test.each(["ps.example.com", "https://ps.example.com/"])(
+  "PubNub uses the host from %s and catches up after resuming",
+  async (origin) => {
+    chatSettings = {
+      provider: "pubnub",
+      pollIntervalMs: 1000,
+      pubnub: {
+        subscribeKey: "fixture",
+        uuid: customer.id,
+        authKey: "scoped",
+        origin,
+      },
+    };
+    let onState: (state: "active" | "background") => void = () => undefined;
+    const remove = jest.fn();
+    const subscription = jest
+      .spyOn(AppState, "addEventListener")
+      .mockImplementation((_event, callback) => {
+        onState = callback;
+        return { remove };
+      });
+    let missed = false;
+    respond = (url) => {
+      const after = url.searchParams.get("after");
+      if (after) {
+        cursors.push(after);
+        return Response.json(missed ? [item(2)] : []);
+      }
+      return Response.json([item(1)]);
+    };
+    try {
+      const view = show();
+      await waitFor(() => expect(mockSubscribe).toHaveBeenCalledTimes(1));
+      expect(PubNub).toHaveBeenLastCalledWith(
+        expect.objectContaining({ origin: "ps.example.com" }),
+      );
+      act(() => onState("background"));
+      expect(mockDestroy).toHaveBeenCalledTimes(1);
+      missed = true;
+      act(() => onState("active"));
+      expect(await screen.findByText("Message 2")).toBeTruthy();
+      expect(cursors).toEqual([item(1).timestamp, item(1).timestamp]);
+      expect(mockSubscribe).toHaveBeenCalledTimes(2);
+      view.unmount();
+      expect(remove).toHaveBeenCalledTimes(1);
+    } finally {
+      subscription.mockRestore();
     }
-    return Response.json([item(1)]);
-  };
-  try {
-    const view = show();
-    await waitFor(() => expect(mockSubscribe).toHaveBeenCalledTimes(1));
-    act(() => onState("background"));
-    expect(mockDestroy).toHaveBeenCalledTimes(1);
-    missed = true;
-    act(() => onState("active"));
-    expect(await screen.findByText("Message 2")).toBeTruthy();
-    expect(cursors).toEqual([item(1).timestamp, item(1).timestamp]);
-    expect(mockSubscribe).toHaveBeenCalledTimes(2);
-    view.unmount();
-    expect(remove).toHaveBeenCalledTimes(1);
-  } finally {
-    subscription.mockRestore();
-  }
-});
+  },
+);
