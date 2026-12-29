@@ -258,6 +258,23 @@ Choose the command for your simulator or emulator. For a physical device, use an
 
 To try verification email, phone sign-in, or a saved-card payment with simulated providers, use the [API sandbox](apps/api/README.md#sandbox). If a local port is taken, see [Troubleshooting](docs/TROUBLESHOOTING.md).
 
+## 📜 Project History
+
+Foundation originated as a private collection of reusable application templates and shared infrastructure developed to accelerate the delivery of real-world software products.
+
+Over time, these components evolved into a connected SaaS ecosystem covering backend APIs, customer-facing web applications, administration dashboards, landing pages, and mobile applications.
+
+| Period | Milestone |
+| :--- | :--- |
+| 2024 | Development of the original private templates |
+| 2024–2026 | Continued development of reusable product infrastructure |
+| 2026 | Consolidation, architectural improvements, and security hardening |
+| December 2026 | Initial public open-source release |
+
+Before publication, the previously separate codebases were consolidated, modernized, and prepared for independent use.
+
+The public repository starts with a clean Git history and does not contain the historical development records of the original private repositories.
+
 ## Repository structure
 
 | Folder | Stack and job |
