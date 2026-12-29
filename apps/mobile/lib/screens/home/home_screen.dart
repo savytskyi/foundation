@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app/blocs/auth/auth_bloc.dart';
 import 'package:flutter_app/blocs/auth/auth_state.dart';
 import 'package:flutter_app/config/app_config.dart';
+import 'package:flutter_app/config/theme.dart';
 import 'package:flutter_app/screens/main/main_layout.dart';
+import 'package:flutter_app/widgets/common/foundation_panel.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -12,7 +14,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isMobile = MediaQuery.of(context).size.width < 768;
+    final isMobile = MediaQuery.sizeOf(context).width < 768;
 
     return BlocBuilder<AuthBloc, AuthState>(
       builder: (context, state) {
@@ -33,48 +35,93 @@ class HomeScreen extends StatelessWidget {
           ),
           body: SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Welcome, ${user?.name ?? 'User'}!',
-                    style: theme.textTheme.displayMedium,
+              padding: const EdgeInsets.all(20),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 760),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      FoundationPanel(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const FoundationMark(),
+                            const SizedBox(height: 17),
+                            Text(
+                              'Welcome, ${user?.name ?? 'User'}!',
+                              style: theme.textTheme.headlineLarge?.copyWith(
+                                color: AppTheme.onFeatureColor,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'What would you like to do today?',
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: AppTheme.featureMutedColor,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (AppConfig.chatEnabled) ...[
+                        const SizedBox(height: 14),
+                        _HomeTile(
+                          title: 'Chat',
+                          description: 'Send and receive messages in real-time',
+                          icon: Icons.chat_bubble_outline,
+                          onTap: () => context.push('/home/chat'),
+                        ),
+                      ],
+                      if (AppConfig.billingEnabled) ...[
+                        const SizedBox(height: 14),
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final tiles = [
+                              _HomeTile(
+                                title: 'Subscriptions',
+                                description: 'Manage your subscription plans',
+                                icon: Icons.layers_outlined,
+                                onTap: () =>
+                                    context.push('/home/subscriptions'),
+                              ),
+                              _HomeTile(
+                                title: 'Store',
+                                description: 'Buy credits!',
+                                icon: Icons.shopping_bag_outlined,
+                                warm: true,
+                                onTap: () => context.push('/home/store'),
+                              ),
+                            ];
+                            final scale = MediaQuery.textScalerOf(context);
+                            if (constraints.maxWidth >= 350 &&
+                                scale.scale(16) <= 20) {
+                              return IntrinsicHeight(
+                                child: Row(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Expanded(child: tiles.first),
+                                    const SizedBox(width: 12),
+                                    Expanded(child: tiles.last),
+                                  ],
+                                ),
+                              );
+                            }
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                tiles.first,
+                                const SizedBox(height: 12),
+                                tiles.last,
+                              ],
+                            );
+                          },
+                        ),
+                      ],
+                    ],
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'What would you like to do today?',
-                    style: theme.textTheme.bodyLarge,
-                  ),
-                  const SizedBox(height: 32),
-                  if (AppConfig.chatEnabled) ...[
-                    _buildMenuCard(
-                      context,
-                      title: 'Chat',
-                      description: 'Send and receive messages in real-time',
-                      icon: Icons.chat_bubble_outline,
-                      onTap: () => context.push('/home/chat'),
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                  if (AppConfig.billingEnabled) ...[
-                    _buildMenuCard(
-                      context,
-                      title: 'Subscriptions',
-                      description: 'Manage your subscription plans',
-                      icon: Icons.card_membership,
-                      onTap: () => context.push('/home/subscriptions'),
-                    ),
-                    const SizedBox(height: 16),
-                    _buildMenuCard(
-                      context,
-                      title: 'Store',
-                      description: 'Buy credits!',
-                      icon: Icons.shopping_cart,
-                      onTap: () => context.push('/home/store'),
-                    ),
-                  ],
-                ],
+                ),
               ),
             ),
           ),
@@ -82,51 +129,68 @@ class HomeScreen extends StatelessWidget {
       },
     );
   }
+}
 
-  Widget _buildMenuCard(
-    BuildContext context, {
-    required String title,
-    required String description,
-    required IconData icon,
-    required VoidCallback onTap,
-  }) {
+class _HomeTile extends StatelessWidget {
+  final String title;
+  final String description;
+  final IconData icon;
+  final VoidCallback onTap;
+  final bool warm;
+
+  const _HomeTile({
+    required this.title,
+    required this.description,
+    required this.icon,
+    required this.onTap,
+    this.warm = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
+    final color = theme.colorScheme;
+    const radius = BorderRadius.all(Radius.circular(24));
     return Card(
-      elevation: 4,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      margin: EdgeInsets.zero,
+      color: warm ? color.tertiaryContainer : color.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(color: color.outlineVariant),
+      ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: radius,
         child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Row(
+          padding: const EdgeInsets.all(15),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.primary.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(icon, color: theme.colorScheme.primary, size: 32),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: theme.textTheme.displaySmall?.copyWith(
-                        fontSize: 20,
-                      ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: warm ? color.surface : color.primaryContainer,
+                      borderRadius: BorderRadius.circular(13),
                     ),
-                    const SizedBox(height: 4),
-                    Text(description, style: theme.textTheme.bodyMedium),
-                  ],
+                    child: Icon(icon, size: 22, color: color.primary),
+                  ),
+                  Icon(Icons.arrow_forward, color: color.onSurfaceVariant),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(title, style: theme.textTheme.titleLarge),
+              const SizedBox(height: 3),
+              Text(
+                description,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: color.onSurfaceVariant,
+                  height: 1.4,
                 ),
               ),
-              Icon(Icons.arrow_forward_ios, color: theme.colorScheme.primary),
             ],
           ),
         ),

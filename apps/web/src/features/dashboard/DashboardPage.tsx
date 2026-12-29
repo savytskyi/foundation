@@ -27,6 +27,7 @@ export function DashboardPage() {
   return (
     <div className="page-stack">
       <PageHeader
+        featured
         eyebrow="Overview"
         title={`Hello, ${user?.name ?? 'there'}`}
       />

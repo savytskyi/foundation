@@ -130,43 +130,51 @@ class SettingsScreen extends StatelessWidget {
   }
 
   Widget _buildProfileHeader(BuildContext context, User user) {
-    return InkWell(
-      onTap: () => context.push('/home/profile'),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        color: Theme.of(context).colorScheme.surface,
-        child: Row(
-          children: [
-            UserAvatar(
-              name: user.name,
-              photoUrl: user.profilePhotoUrl,
-              radius: 40,
-              textStyle: const TextStyle(fontSize: 32),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    user.name,
-                    style: Theme.of(context).textTheme.titleLarge,
+    final color = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
+      child: Material(
+        color: color.primaryContainer,
+        borderRadius: BorderRadius.circular(24),
+        child: InkWell(
+          onTap: () => context.push('/home/profile'),
+          borderRadius: BorderRadius.circular(24),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                UserAvatar(
+                  name: user.name,
+                  photoUrl: user.profilePhotoUrl,
+                  radius: 32,
+                  textStyle: const TextStyle(fontSize: 32),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        user.name,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      if (user.email != null)
+                        Text(
+                          user.email!,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      if (user.phoneNumber != null && user.email == null)
+                        Text(
+                          user.phoneNumber!,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                    ],
                   ),
-                  if (user.email != null)
-                    Text(
-                      user.email!,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  if (user.phoneNumber != null && user.email == null)
-                    Text(
-                      user.phoneNumber!,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                ],
-              ),
+                ),
+                const Icon(Icons.arrow_forward_ios, size: 16),
+              ],
             ),
-            const Icon(Icons.arrow_forward_ios, size: 16),
-          ],
+          ),
         ),
       ),
     );

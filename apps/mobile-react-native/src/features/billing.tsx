@@ -39,9 +39,11 @@ import {
   Check,
   Copy,
   Failure,
+  FeaturePanel,
   Loading,
   Page,
 } from "../ui/components";
+import { Icon } from "../ui/icon";
 import { useTheme } from "../ui/theme";
 import { useAction } from "../ui/use-action";
 import { currencyDecimals, useCheckout } from "./checkout";
@@ -200,6 +202,7 @@ function manageStore(provider: string) {
 
 export function SubscriptionsScreen() {
   const nav = useNavigation<AppNavigation>();
+  const theme = useTheme();
   const { client, generation } = useSession();
   const cache = useQueryClient();
   const plans = useAccountQuery(api.plans);
@@ -230,8 +233,15 @@ export function SubscriptionsScreen() {
         />
       }
     >
-      <Card>
-        <Copy size="headline">Subscription status</Copy>
+      <Card
+        style={{ backgroundColor: theme.accent, borderColor: theme.accent }}
+      >
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+          <Icon name="layers-outline" color={theme.primary} size={22} />
+          <View style={{ flex: 1 }}>
+            <Copy size="headline">Subscription status</Copy>
+          </View>
+        </View>
         {subscriptions.isPending ? (
           <Loading />
         ) : (
@@ -272,12 +282,27 @@ export function SubscriptionsScreen() {
           : undefined;
         return (
           <Card key={subscription.id}>
-            <Copy size="headline">
-              {subscription.plan?.name ??
-                subscription.planName ??
-                "Subscription"}
-            </Copy>
-            <Copy>
+            <View
+              style={{ flexDirection: "row", alignItems: "center", gap: 9 }}
+            >
+              <Icon
+                name={
+                  subscription.isEntitled
+                    ? "checkmark-circle-outline"
+                    : "time-outline"
+                }
+                color={subscription.isEntitled ? theme.success : theme.muted}
+                size={20}
+              />
+              <View style={{ flex: 1 }}>
+                <Copy size="headline">
+                  {subscription.plan?.name ??
+                    subscription.planName ??
+                    "Subscription"}
+                </Copy>
+              </View>
+            </View>
+            <Copy size="label">
               {scheduled
                 ? "Scheduled to cancel"
                 : subscription.status.replaceAll("_", " ")}{" "}
@@ -382,7 +407,7 @@ export function SubscriptionsScreen() {
           <Card key={plan.id}>
             <Copy size="headline">{plan.name}</Copy>
             {plan.description && <Copy tone="muted">{plan.description}</Copy>}
-            <Copy>
+            <Copy size="label">
               {nativeAllowed
                 ? nativePrice(details)
                 : price(plan.priceCents, plan.currency)}{" "}
@@ -459,6 +484,7 @@ export function SubscriptionsScreen() {
 
 export function StoreScreen() {
   const { generation } = useSession();
+  const theme = useTheme();
   const cache = useQueryClient();
   const products = useAccountQuery(api.products);
   const credits = useAccountQuery(api.credits);
@@ -485,23 +511,46 @@ export function StoreScreen() {
         />
       }
     >
-      <Card>
-        <Copy size="headline">Your balance</Copy>
+      <FeaturePanel>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <Icon name="wallet-outline" color={theme.highlight} size={20} />
+          <Copy tone="featureMuted" size="label">
+            Your balance
+          </Copy>
+        </View>
         {credits.isPending || premium.isPending ? (
-          <Loading />
+          <Loading onFeature />
         ) : (
           <>
             {credits.data && (
-              <Copy size="title">
+              <Copy size="display" tone="onFeature">
                 {credits.data.credits.toLocaleString()} credits
               </Copy>
             )}
             {premium.data && (
-              <Copy tone={premium.data.hasPremiumPack ? "success" : "muted"}>
-                {premium.data.hasPremiumPack
-                  ? "Premium pack unlocked"
-                  : "Premium pack available"}
-              </Copy>
+              <View
+                style={{
+                  alignSelf: "flex-start",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 6,
+                }}
+              >
+                <Icon
+                  name={
+                    premium.data.hasPremiumPack
+                      ? "checkmark-circle-outline"
+                      : "sparkles-outline"
+                  }
+                  color={theme.highlight}
+                  size={16}
+                />
+                <Copy tone="onFeature" size="small">
+                  {premium.data.hasPremiumPack
+                    ? "Premium pack unlocked"
+                    : "Premium pack available"}
+                </Copy>
+              </View>
             )}
           </>
         )}
@@ -511,7 +560,7 @@ export function StoreScreen() {
         {premium.isError && (
           <Failure error={premium.error} retry={() => void premium.refetch()} />
         )}
-      </Card>
+      </FeaturePanel>
       {checkout.busy && <Loading label="Checking your purchase…" />}
       {checkout.error !== undefined && <Failure error={checkout.error} />}
       {checkout.notice && <Copy>{checkout.notice}</Copy>}
@@ -536,14 +585,51 @@ export function StoreScreen() {
         );
         return (
           <Card key={product.id}>
-            <Copy size="headline">{product.name}</Copy>
-            {product.description && (
-              <Copy tone="muted">{product.description}</Copy>
-            )}
-            <Copy>
-              {nativePrice(details) ??
-                price(product.priceCents, product.currency)}
-            </Copy>
+            <View
+              style={{
+                flexDirection: "row",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: 10,
+              }}
+            >
+              <View
+                style={{
+                  backgroundColor: product.isConsumable
+                    ? theme.accent
+                    : theme.accentWarm,
+                  width: 42,
+                  height: 42,
+                  borderRadius: 14,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Icon
+                  name={
+                    product.isConsumable
+                      ? "diamond-outline"
+                      : "sparkles-outline"
+                  }
+                  color={theme.primary}
+                  size={20}
+                />
+              </View>
+              <View
+                style={{ flexGrow: 1, flexShrink: 1, minWidth: 105, gap: 2 }}
+              >
+                <Copy size="headline">{product.name}</Copy>
+                {product.description && (
+                  <Copy tone="muted" size="small">
+                    {product.description}
+                  </Copy>
+                )}
+              </View>
+              <Copy size="label">
+                {nativePrice(details) ??
+                  price(product.priceCents, product.currency)}
+              </Copy>
+            </View>
             <Button
               label={owned ? "Owned" : eligible ? "Buy" : "Unavailable"}
               disabled={owned || !eligible || checkout.busy}

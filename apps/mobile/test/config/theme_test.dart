@@ -12,12 +12,12 @@ void expectInteractiveControlColors({
 
   expect(
     theme.switchTheme.thumbColor?.resolve(selected),
-    AppTheme.onPrimaryColor,
+    theme.colorScheme.onPrimary,
   );
   expect(theme.switchTheme.thumbColor?.resolve(unselected), outlineColor);
   expect(
     theme.switchTheme.trackColor?.resolve(selected),
-    AppTheme.primaryColor,
+    theme.colorScheme.primary,
   );
   expect(
     theme.switchTheme.trackColor?.resolve(unselected),
@@ -25,13 +25,16 @@ void expectInteractiveControlColors({
   );
   expect(
     theme.checkboxTheme.fillColor?.resolve(selected),
-    AppTheme.primaryColor,
+    theme.colorScheme.primary,
   );
   expect(
     theme.checkboxTheme.fillColor?.resolve(unselected),
     Colors.transparent,
   );
-  expect(theme.radioTheme.fillColor?.resolve(selected), AppTheme.primaryColor);
+  expect(
+    theme.radioTheme.fillColor?.resolve(selected),
+    theme.colorScheme.primary,
+  );
   expect(theme.radioTheme.fillColor?.resolve(unselected), outlineColor);
 }
 
@@ -49,7 +52,7 @@ void main() {
     final theme = AppTheme.darkTheme;
 
     expect(theme.brightness, Brightness.dark);
-    expect(theme.colorScheme.primary, AppTheme.primaryColor);
+    expect(theme.colorScheme.primary, AppTheme.darkPrimaryColor);
     expect(theme.scaffoldBackgroundColor, AppTheme.darkBackgroundColor);
     expect(theme.textTheme.bodyLarge?.color, AppTheme.darkOnSurfaceColor);
   });

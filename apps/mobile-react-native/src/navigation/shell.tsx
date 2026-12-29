@@ -25,6 +25,7 @@ import { Avatar, SettingsScreen, useLogout } from "../features/account";
 import { ActionsScreen, HomeScreen } from "../features/home";
 import { useSession } from "../session/provider";
 import { Button, Copy, Failure, Row } from "../ui/components";
+import { Icon } from "../ui/icon";
 import { layout, useTheme } from "../ui/theme";
 import { useAction } from "../ui/use-action";
 import type { AppNavigation } from "./types";
@@ -33,14 +34,19 @@ type Tab = "Home" | "Actions" | "Settings";
 const tabs: Tab[] = config.actions
   ? ["Home", "Actions", "Settings"]
   : ["Home", "Settings"];
+const tabIcons = {
+  Home: "home-outline",
+  Actions: "apps-outline",
+  Settings: "settings-outline",
+} as const;
 const mainEntries = [
-  ["Home", "Home", "H"],
-  ["Actions", "Actions", "A"],
-  ["Settings", "Settings", "S"],
-  ["Profile", "Profile", "P"],
-  ["Chat", "Chat", "C"],
-  ["Subscriptions", "Subscriptions", "B"],
-  ["Store", "Store", "T"],
+  ["Home", "Home", tabIcons.Home],
+  ["Actions", "Actions", tabIcons.Actions],
+  ["Settings", "Settings", tabIcons.Settings],
+  ["Profile", "Profile", "person-outline"],
+  ["Chat", "Chat", "chatbubble-ellipses-outline"],
+  ["Subscriptions", "Subscriptions", "layers-outline"],
+  ["Store", "Store", "bag-handle-outline"],
 ] as const;
 const FrameContext = createContext<{
   compact: boolean;
@@ -102,7 +108,7 @@ function Sidebar({
                 ? config.billing
                 : true,
         )
-        .map(([route, label, initial]) =>
+        .map(([route, label, icon]) =>
           compact ? (
             <Pressable
               key={route}
@@ -122,16 +128,13 @@ function Sidebar({
                 nav.navigate(route);
               }}
             >
-              <Text
-                style={{ color: theme.text, fontSize: 16, fontWeight: "700" }}
-              >
-                {initial}
-              </Text>
+              <Icon name={icon} color={theme.text} size={20} />
             </Pressable>
           ) : (
             <Row
               key={route}
               title={label}
+              icon={icon}
               selected={active === route}
               onPress={() => {
                 select();
@@ -151,7 +154,7 @@ function Sidebar({
             justifyContent: "center",
           }}
         >
-          <Text style={{ color: theme.text, fontSize: 18 }}>↪</Text>
+          <Icon name="log-out-outline" color={theme.text} size={20} />
         </Pressable>
       ) : (
         <Button
@@ -280,27 +283,36 @@ export function Frame({
           {route.name !== "Welcome" && (
             <View
               style={{
-                minHeight: 54,
+                minHeight: 61,
                 flexDirection: "row",
-                gap: 8,
+                gap: 12,
                 alignItems: "center",
-                paddingHorizontal: 12,
-                backgroundColor: theme.surface,
-                borderBottomWidth: 1,
-                borderColor: theme.border,
+                paddingHorizontal: 20,
+                paddingBottom: 4,
+                backgroundColor: theme.background,
               }}
             >
               {tab && account && !wide ? (
                 <Button
                   label="Menu"
+                  icon="menu-outline"
+                  iconOnly
                   kind="text"
                   onPress={() => setDrawer(true)}
                 />
               ) : !tab && route.name !== "Welcome" ? (
-                <Button label="Back" kind="text" onPress={goBack} />
+                <Button
+                  label="Back"
+                  icon="arrow-back-outline"
+                  iconOnly
+                  kind="text"
+                  onPress={goBack}
+                />
               ) : null}
               <View style={{ flex: 1 }}>
-                <Copy size="headline">{title}</Copy>
+                {route.name !== "Login" && route.name !== "Signup" && (
+                  <Copy size="headline">{title}</Copy>
+                )}
               </View>
             </View>
           )}
@@ -420,8 +432,14 @@ export function TabsScreen({ entry }: { entry: Tab }) {
           <View
             style={{
               flexDirection: "row",
+              marginHorizontal: 16,
+              marginTop: 4,
+              marginBottom: 4,
+              paddingHorizontal: 6,
+              paddingVertical: 4,
+              borderRadius: 24,
               backgroundColor: theme.surface,
-              borderTopWidth: 1,
+              borderWidth: StyleSheet.hairlineWidth,
               borderColor: theme.border,
             }}
           >
@@ -429,24 +447,43 @@ export function TabsScreen({ entry }: { entry: Tab }) {
               <Pressable
                 key={tab}
                 accessibilityRole="tab"
+                accessibilityLabel={tab}
                 accessibilityState={{ selected: position === index }}
                 onPress={() => pager.current?.setPage(position)}
-                style={{
+                style={({ pressed }) => ({
                   flex: 1,
-                  minHeight: 50,
+                  minHeight: 54,
                   alignItems: "center",
                   justifyContent: "center",
-                  paddingHorizontal: 6,
-                  paddingVertical: 8,
-                  backgroundColor:
-                    position === index ? theme.accent : theme.surface,
-                }}
+                  gap: 2,
+                  paddingHorizontal: 4,
+                  paddingVertical: 4,
+                  opacity: pressed ? 0.72 : 1,
+                })}
               >
+                <View
+                  style={{
+                    width: 52,
+                    height: 29,
+                    borderRadius: 16,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    backgroundColor:
+                      position === index ? theme.accent : "transparent",
+                  }}
+                >
+                  <Icon
+                    name={tabIcons[tab]}
+                    color={position === index ? theme.primary : theme.muted}
+                    size={20}
+                  />
+                </View>
                 <Text
                   style={{
                     color: position === index ? theme.primary : theme.muted,
-                    fontSize: 14,
-                    fontWeight: "700",
+                    fontSize: 12,
+                    fontWeight: position === index ? "700" : "500",
+                    textAlign: "center",
                   }}
                 >
                   {tab}

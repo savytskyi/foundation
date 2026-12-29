@@ -5,11 +5,12 @@ type PageHeaderProps = {
   title: string;
   description?: string;
   actions?: ReactNode;
+  featured?: boolean;
 };
 
-export function PageHeader({ eyebrow, title, description, actions }: PageHeaderProps) {
+export function PageHeader({ eyebrow, title, description, actions, featured }: PageHeaderProps) {
   return (
-    <div className="page-header">
+    <div className={featured ? 'page-header page-header-feature' : 'page-header'}>
       <div>
         {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
         <h1>{title}</h1>

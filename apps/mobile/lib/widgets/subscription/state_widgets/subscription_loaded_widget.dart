@@ -164,14 +164,22 @@ class _SubscriptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final MaterialColor color;
-    if (subscription.isPastDue) {
-      color = Colors.red;
-    } else if (subscription.isScheduledToCancel) {
-      color = Colors.orange;
-    } else {
-      color = subscription.isEntitled ? Colors.green : Colors.grey;
-    }
+    final scheme = Theme.of(context).colorScheme;
+    final (background, foreground) = switch (subscription) {
+      _ when subscription.isPastDue => (
+        scheme.errorContainer,
+        scheme.onErrorContainer,
+      ),
+      _ when subscription.isScheduledToCancel => (
+        scheme.tertiaryContainer,
+        scheme.onTertiaryContainer,
+      ),
+      _ when subscription.isEntitled => (
+        scheme.primaryContainer,
+        scheme.onPrimaryContainer,
+      ),
+      _ => (scheme.surfaceContainerHighest, scheme.onSurfaceVariant),
+    };
     final end = subscription.currentPeriodEnd;
     final endDate = end == null
         ? null
@@ -191,9 +199,8 @@ class _SubscriptionTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: color.shade50,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.shade200),
+        color: background,
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,8 +213,8 @@ class _SubscriptionTile extends StatelessWidget {
                   subscription.planName.isEmpty
                       ? subscription.provider
                       : subscription.planName,
-                  style: const TextStyle(
-                    color: Colors.black87,
+                  style: TextStyle(
+                    color: foreground,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -215,7 +222,7 @@ class _SubscriptionTile extends StatelessWidget {
               Text(
                 subscription.displayStatusText,
                 style: TextStyle(
-                  color: color.shade700,
+                  color: foreground,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -230,14 +237,14 @@ class _SubscriptionTile extends StatelessWidget {
                 : subscription.isPastDue
                 ? 'Access has expired'
                 : 'Ended',
-            style: TextStyle(color: Colors.grey.shade700, fontSize: 12),
+            style: TextStyle(color: foreground, fontSize: 12),
           ),
           if (subscription.isPastDue)
             Text(
               subscription.isEntitled
                   ? 'Payment failed. Update your payment method to keep access.'
                   : 'Payment failed. Pay the outstanding invoice to restore access.',
-              style: TextStyle(color: color.shade700, fontSize: 12),
+              style: TextStyle(color: foreground, fontSize: 12),
             ),
           if (onManage != null &&
               (subscription.isManageable ||
@@ -304,19 +311,22 @@ class _AvailablePlansSection extends StatelessWidget {
               ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
-            Row(
+            Wrap(
+              spacing: 8,
               children: [
                 if (isIAPAvailable)
                   Chip(
                     label: const Text('In-App Purchase'),
-                    backgroundColor: Colors.blue.shade100,
+                    backgroundColor: Theme.of(
+                      context,
+                    ).colorScheme.secondaryContainer,
                   ),
-                if (isIAPAvailable && isStripeAvailable)
-                  const SizedBox(width: 8),
                 if (isStripeAvailable)
                   Chip(
                     label: const Text('Stripe'),
-                    backgroundColor: Colors.purple.shade100,
+                    backgroundColor: Theme.of(
+                      context,
+                    ).colorScheme.primaryContainer,
                   ),
               ],
             ),
@@ -418,13 +428,14 @@ class _PlanTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final details = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           plan.name,
-          style: const TextStyle(
-            color: Colors.black87,
+          style: TextStyle(
+            color: scheme.onSurface,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -432,7 +443,7 @@ class _PlanTile extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             plan.description,
-            style: const TextStyle(color: Colors.black54, fontSize: 12),
+            style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
           ),
         ],
       ],
@@ -440,13 +451,13 @@ class _PlanTile extends StatelessWidget {
     final purchase = [
       Text(
         plan.displayPrice,
-        style: const TextStyle(
-          color: Colors.black87,
+        style: TextStyle(
+          color: scheme.onSurface,
           fontWeight: FontWeight.bold,
           fontSize: 16,
         ),
       ),
-      const SizedBox(width: 8),
+      const SizedBox(height: 8),
       ElevatedButton(
         onPressed: onSubscribe == null || !enabled
             ? null
@@ -462,29 +473,17 @@ class _PlanTile extends StatelessWidget {
         ),
       ),
     ];
-    // Side by side there is no room for large text.
-    final isLargeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
-
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.grey.shade50,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey.shade300),
+        color: scheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(16),
       ),
-      child: isLargeText
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [details, const SizedBox(height: 8), ...purchase],
-            )
-          : Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(child: details),
-                ...purchase,
-              ],
-            ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [details, const SizedBox(height: 8), ...purchase],
+      ),
     );
   }
 }
@@ -526,23 +525,21 @@ class _PaymentMethodTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme;
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: method.isDefault ? Colors.blue.shade50 : Colors.grey.shade50,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: method.isDefault ? Colors.blue.shade200 : Colors.grey.shade300,
-        ),
+        color: method.isDefault
+            ? color.primaryContainer
+            : color.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
           Icon(
             Icons.credit_card,
-            color: method.isDefault
-                ? Colors.blue.shade600
-                : Colors.grey.shade600,
+            color: method.isDefault ? color.primary : color.onSurfaceVariant,
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -551,24 +548,24 @@ class _PaymentMethodTile extends StatelessWidget {
               children: [
                 Text(
                   '${method.brand} •••• ${method.last4}',
-                  style: const TextStyle(
-                    color: Colors.black87,
+                  style: TextStyle(
+                    color: color.onSurface,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 if (method.expiryMonth != null)
                   Text(
                     'Expires ${method.expiryDate}',
-                    style: const TextStyle(color: Colors.black54, fontSize: 12),
+                    style: TextStyle(
+                      color: color.onSurfaceVariant,
+                      fontSize: 12,
+                    ),
                   ),
               ],
             ),
           ),
           if (method.isDefault)
-            Chip(
-              label: const Text('Default'),
-              backgroundColor: Colors.blue.shade100,
-            ),
+            Chip(label: const Text('Default'), backgroundColor: color.surface),
         ],
       ),
     );

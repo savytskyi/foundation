@@ -130,7 +130,7 @@ export function StorePage() {
 
   return (
     <div className="page-stack">
-      <PageHeader eyebrow="Store" title="One-time purchases" description="Buy credits and permanent upgrades." />
+      <PageHeader featured eyebrow="Store" title="One-time purchases" description="Buy credits and permanent upgrades." />
 
       {feedback ? <Notice tone={feedback.tone}>{feedback.message}</Notice> : null}
       {needsReconciliation ? (

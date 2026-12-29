@@ -95,8 +95,13 @@ void main() {
       expect(find.text('Boost'), findsOneWidget);
       expect(find.text('Mystery Item'), findsOneWidget);
       expect(find.text('\$19.99'), findsOneWidget);
-      expect(find.byIcon(Icons.monetization_on), findsNWidgets(2));
-      expect(find.byIcon(Icons.star), findsNWidgets(2));
+      expect(
+        find.byIcon(Icons.account_balance_wallet_outlined),
+        findsOneWidget,
+      );
+      expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
+      expect(find.byIcon(Icons.monetization_on), findsOneWidget);
+      expect(find.byIcon(Icons.star), findsOneWidget);
       expect(find.byIcon(Icons.rocket_launch), findsOneWidget);
       expect(find.byIcon(Icons.shopping_bag), findsOneWidget);
 

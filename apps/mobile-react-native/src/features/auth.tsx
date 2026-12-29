@@ -7,7 +7,7 @@ import {
   type CountryCode,
 } from "libphonenumber-js";
 import { useEffect, useState } from "react";
-import { Alert, FlatList, Platform, View } from "react-native";
+import { Alert, FlatList, Platform, StyleSheet, View } from "react-native";
 import { z } from "zod";
 import { api } from "../api/operations";
 import { config, privacyAvailable } from "../config";
@@ -27,11 +27,14 @@ import {
   Copy,
   Dialog,
   Failure,
+  FeaturePanel,
   Field,
   Loading,
   Page,
   Row,
 } from "../ui/components";
+import { Icon } from "../ui/icon";
+import { useTheme } from "../ui/theme";
 import { useAction } from "../ui/use-action";
 import { HumanVerification, LegalDocument } from "./verification-webview";
 import { usePrivacy } from "./privacy";
@@ -120,34 +123,84 @@ function SocialButtons() {
 
 export function WelcomeScreen() {
   const nav = useNavigation<AppNavigation>();
+  const theme = useTheme();
   return (
-    <Page form>
-      <Copy size="title">{config.appName}</Copy>
-      <Copy tone="muted">
-        Welcome. Sign in to your account or create one to get started.
-      </Copy>
-      <SocialButtons />
-      <Button
-        label={
-          config.phone ? "Sign in with email or phone" : "Sign in with email"
-        }
-        onPress={() => nav.navigate("Login")}
-      />
-      <Button
-        label="Create an account"
-        kind="secondary"
-        onPress={() => nav.navigate("Signup")}
-      />
-      {privacyAvailable && (
+    <Page form spread>
+      <FeaturePanel
+        style={{
+          flexGrow: 1,
+          minHeight: 300,
+          justifyContent: "space-between",
+          gap: 30,
+          padding: 26,
+        }}
+      >
+        <View
+          style={{
+            width: 58,
+            height: 58,
+            backgroundColor: theme.highlight,
+            borderRadius: 19,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Icon name="layers-outline" size={32} color={theme.onHighlight} />
+        </View>
+        <View pointerEvents="none" aria-hidden style={welcomeArt.stack}>
+          <View style={[welcomeArt.slab, welcomeArt.bottom]} />
+          <View style={[welcomeArt.slab, welcomeArt.middle]} />
+          <View style={[welcomeArt.slab, welcomeArt.top]} />
+        </View>
+        <View style={{ gap: 12 }}>
+          <Copy size="display" tone="onFeature">
+            {config.appName}
+          </Copy>
+          <Copy tone="featureMuted">
+            Sign in to your account or create one to get started.
+          </Copy>
+        </View>
+      </FeaturePanel>
+      <View style={{ gap: 10 }}>
+        <SocialButtons />
         <Button
-          label="Privacy choices"
-          kind="text"
-          onPress={() => nav.navigate("AuthPrivacy")}
+          label={
+            config.phone ? "Sign in with email or phone" : "Sign in with email"
+          }
+          onPress={() => nav.navigate("Login")}
         />
-      )}
+        <Button
+          label="Create an account"
+          kind="secondary"
+          onPress={() => nav.navigate("Signup")}
+        />
+        {privacyAvailable && (
+          <Button
+            label="Privacy choices"
+            kind="text"
+            onPress={() => nav.navigate("AuthPrivacy")}
+          />
+        )}
+      </View>
     </Page>
   );
 }
+
+const welcomeArt = StyleSheet.create({
+  stack: { alignSelf: "center", height: 154, width: 184 },
+  slab: {
+    position: "absolute",
+    left: 28,
+    width: 128,
+    height: 128,
+    borderRadius: 28,
+    borderWidth: 1.5,
+    transform: [{ scaleY: 0.62 }, { rotate: "45deg" }],
+  },
+  bottom: { top: 46, backgroundColor: "#253F31", borderColor: "#507953" },
+  middle: { top: 24, backgroundColor: "#355641", borderColor: "#7AA66B" },
+  top: { top: 2, backgroundColor: "#567354", borderColor: "#D9F58F" },
+});
 
 const countries = getCountries();
 
@@ -390,16 +443,24 @@ export function CredentialsScreen({ signup }: { signup: boolean }) {
             checked={terms}
             onChange={setTerms}
           />
-          <Button
-            kind="text"
-            label="Terms of Service"
-            onPress={() => setDocument("terms")}
-          />
-          <Button
-            kind="text"
-            label="Privacy Policy"
-            onPress={() => setDocument("privacy")}
-          />
+          <View
+            style={{
+              flexDirection: "row",
+              flexWrap: "wrap",
+              justifyContent: "center",
+            }}
+          >
+            <Button
+              kind="text"
+              label="Terms of Service"
+              onPress={() => setDocument("terms")}
+            />
+            <Button
+              kind="text"
+              label="Privacy Policy"
+              onPress={() => setDocument("privacy")}
+            />
+          </View>
         </>
       )}
       {attempted && signup && !terms && (

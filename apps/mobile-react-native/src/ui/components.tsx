@@ -16,6 +16,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { errorMessage } from "../session/client";
+import { Icon, type IconName } from "./icon";
 import { layout, useTheme } from "./theme";
 
 export function Copy({
@@ -24,14 +25,17 @@ export function Copy({
   size = "body",
 }: {
   children?: ReactNode;
-  tone?: "normal" | "muted" | "danger" | "success";
-  size?: "title" | "headline" | "body" | "small";
+  tone?:
+    "normal" | "muted" | "danger" | "success" | "onFeature" | "featureMuted";
+  size?: "display" | "title" | "headline" | "body" | "label" | "small";
 }) {
   const theme = useTheme();
   return (
     <Text
       accessibilityRole={
-        size === "title" || size === "headline" ? "header" : undefined
+        size === "display" || size === "title" || size === "headline"
+          ? "header"
+          : undefined
       }
       style={[
         styles[size],
@@ -50,6 +54,8 @@ export function Button({
   onPress,
   busy,
   disabled,
+  icon,
+  iconOnly,
   kind = "primary",
 }: {
   label: string;
@@ -58,53 +64,51 @@ export function Button({
   onPress: () => void;
   busy?: boolean;
   disabled?: boolean;
+  icon?: IconName;
+  iconOnly?: boolean;
   kind?: "primary" | "secondary" | "text" | "danger";
 }) {
   const theme = useTheme();
   const filled = kind === "primary";
+  const tint = filled
+    ? theme.onPrimary
+    : kind === "danger"
+      ? theme.danger
+      : theme.primary;
   return (
     <Pressable
       testID={testID}
-      accessibilityLabel={accessibilityLabel}
+      accessibilityLabel={accessibilityLabel ?? (iconOnly ? label : undefined)}
       accessibilityRole="button"
       accessibilityState={{ disabled: disabled || busy, busy }}
       disabled={disabled || busy}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
+        iconOnly && styles.iconButton,
         {
           backgroundColor: filled
             ? theme.primary
             : kind === "secondary"
               ? theme.mutedSurface
-              : "transparent",
-          borderColor:
-            kind === "danger"
-              ? theme.danger
-              : kind === "secondary"
-                ? theme.border
-                : "transparent",
-          opacity: disabled || busy ? 0.65 : pressed ? 0.78 : 1,
+              : iconOnly && pressed
+                ? theme.accent
+                : iconOnly
+                  ? theme.surface
+                  : "transparent",
+          borderColor: kind === "danger" ? theme.danger : "transparent",
+          opacity: disabled || busy ? 0.63 : pressed && !iconOnly ? 0.78 : 1,
         },
       ]}
     >
-      {busy && (
-        <ActivityIndicator color={filled ? theme.onPrimary : theme.primary} />
+      {busy ? (
+        <ActivityIndicator color={tint} />
+      ) : (
+        icon && <Icon name={icon} color={tint} size={20} />
       )}
-      <Text
-        style={{
-          color: filled
-            ? theme.onPrimary
-            : kind === "danger"
-              ? theme.danger
-              : theme.primary,
-          fontSize: 15,
-          fontWeight: "700",
-          textAlign: "center",
-        }}
-      >
-        {label}
-      </Text>
+      {!iconOnly && (
+        <Text style={[styles.buttonLabel, { color: tint }]}>{label}</Text>
+      )}
     </Pressable>
   );
 }
@@ -125,14 +129,14 @@ export function Field({
   const [focused, setFocused] = useState(false);
   return (
     <View style={{ gap: 6 }}>
-      <Text style={{ fontSize: 14, fontWeight: "600", color: theme.text }}>
+      <Text style={{ fontSize: 13, fontWeight: "700", color: theme.text }}>
         {label}
       </Text>
       <View
         style={[
           styles.input,
           {
-            backgroundColor: theme.surface,
+            backgroundColor: focused ? theme.surface : theme.mutedSurface,
             borderColor: error
               ? theme.danger
               : focused
@@ -160,8 +164,8 @@ export function Field({
               color: theme.text,
               flex: 1,
               fontSize: 16,
-              minHeight: multiline ? 108 : 48,
-              paddingHorizontal: 13,
+              minHeight: multiline ? 108 : layout.touch,
+              paddingHorizontal: 15,
               paddingVertical: 10,
               textAlignVertical: multiline ? "top" : "center",
             },
@@ -181,6 +185,26 @@ export function Field({
           {error}
         </Copy>
       )}
+    </View>
+  );
+}
+
+export function FeaturePanel({
+  children,
+  style,
+}: {
+  children: ReactNode;
+  style?: ViewStyle;
+}) {
+  const theme = useTheme();
+  return (
+    <View style={[styles.feature, { backgroundColor: theme.feature }, style]}>
+      <View aria-hidden pointerEvents="none" style={styles.orbit}>
+        <View style={[styles.orbitRing, { width: 184 }]} />
+        <View style={[styles.orbitRing, { width: 142 }]} />
+        <View style={[styles.orbitRing, { width: 100 }]} />
+      </View>
+      {children}
     </View>
   );
 }
@@ -212,29 +236,46 @@ export function Row({
   onPress,
   danger,
   selected,
+  icon,
 }: {
   title: string;
   detail?: string | null;
   onPress?: () => void;
   danger?: boolean;
   selected?: boolean;
+  icon?: IconName;
 }) {
   const theme = useTheme();
   const content = (
     <>
-      <View style={{ flex: 1, gap: 4 }}>
-        <Copy tone={danger ? "danger" : "normal"}>{title}</Copy>
+      {icon && (
+        <View
+          style={[
+            styles.rowIcon,
+            { backgroundColor: danger ? theme.mutedSurface : theme.accent },
+          ]}
+        >
+          <Icon
+            name={icon}
+            color={danger ? theme.danger : theme.primary}
+            size={18}
+          />
+        </View>
+      )}
+      <View style={{ flex: 1, gap: 3 }}>
+        <Copy
+          size={onPress ? "label" : "body"}
+          tone={danger ? "danger" : "normal"}
+        >
+          {title}
+        </Copy>
         {detail ? (
           <Copy tone="muted" size="small">
             {detail}
           </Copy>
         ) : null}
       </View>
-      {onPress && (
-        <Text aria-hidden style={{ color: theme.muted, fontSize: 24 }}>
-          ›
-        </Text>
-      )}
+      {onPress && <Icon name="chevron-forward" color={theme.muted} size={16} />}
     </>
   );
   return onPress ? (
@@ -258,10 +299,12 @@ export function Row({
 export function Page({
   children,
   form = false,
+  spread = false,
   refreshControl,
 }: {
   children: ReactNode;
   form?: boolean;
+  spread?: boolean;
   refreshControl?: ScrollViewProps["refreshControl"];
 }) {
   return (
@@ -274,6 +317,7 @@ export function Page({
         refreshControl={refreshControl}
         contentContainerStyle={[
           styles.page,
+          spread && styles.spread,
           { maxWidth: form ? layout.form : layout.content },
         ]}
       >
@@ -362,12 +406,18 @@ export function Dialog({
   );
 }
 
-export function Loading({ label = "Loading…" }: { label?: string }) {
+export function Loading({
+  label = "Loading…",
+  onFeature = false,
+}: {
+  label?: string;
+  onFeature?: boolean;
+}) {
   const theme = useTheme();
   return (
     <View accessibilityLiveRegion="polite" style={styles.loading}>
-      <ActivityIndicator color={theme.primary} />
-      <Copy tone="muted">{label}</Copy>
+      <ActivityIndicator color={onFeature ? theme.highlight : theme.primary} />
+      <Copy tone={onFeature ? "featureMuted" : "muted"}>{label}</Copy>
     </View>
   );
 }
@@ -394,40 +444,91 @@ const styles = StyleSheet.create({
   page: {
     width: "100%",
     alignSelf: "center",
-    padding: 20,
-    paddingBottom: 32,
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 24,
     gap: layout.gap,
   },
-  title: { fontSize: 32, fontWeight: "700", letterSpacing: -0.5 },
-  headline: { fontSize: 22, fontWeight: "700" },
+  spread: { flexGrow: 1, justifyContent: "space-between", gap: 24 },
+  display: { fontSize: 42, fontWeight: "800", letterSpacing: -2 },
+  title: { fontSize: 34, fontWeight: "800", letterSpacing: -1.35 },
+  headline: { fontSize: 21, fontWeight: "700", letterSpacing: -0.45 },
+  label: { fontSize: 15, fontWeight: "600" },
   body: { fontSize: 16, lineHeight: 23 },
-  small: { fontSize: 14, lineHeight: 20 },
+  small: { fontSize: 13, lineHeight: 19 },
   button: {
     minHeight: layout.touch,
     borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 15,
+    borderRadius: 18,
+    paddingHorizontal: 16,
     paddingVertical: 9,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
     gap: 8,
   },
+  buttonLabel: {
+    fontSize: 15,
+    fontWeight: "700",
+    textAlign: "center",
+    flexShrink: 1,
+  },
+  iconButton: {
+    width: layout.touch,
+    paddingHorizontal: 0,
+    borderRadius: layout.touch / 2,
+  },
   row: {
     minHeight: layout.touch,
-    padding: 11,
+    paddingHorizontal: 8,
+    paddingVertical: 8,
     flexDirection: "row",
     gap: 12,
     alignItems: "center",
-    borderRadius: 8,
+    borderRadius: 14,
+  },
+  rowIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
   },
   input: {
     flexDirection: "row",
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: 15,
     alignItems: "center",
   },
-  card: { borderWidth: 1, borderRadius: layout.radius, padding: 16, gap: 12 },
+  card: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: layout.radius,
+    padding: 18,
+    gap: 12,
+  },
+  feature: {
+    borderRadius: layout.radius + 4,
+    padding: 22,
+    gap: 10,
+    overflow: "hidden",
+  },
+  orbit: {
+    position: "absolute",
+    right: -66,
+    top: -50,
+    width: 184,
+    height: 184,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  orbitRing: {
+    position: "absolute",
+    aspectRatio: 1,
+    borderRadius: 58,
+    borderWidth: 1,
+    borderColor: "#D9F58F3D",
+    transform: [{ rotate: "32deg" }],
+  },
   check: {
     width: 23,
     height: 23,

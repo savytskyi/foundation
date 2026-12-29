@@ -24,16 +24,20 @@ You can start with just the API and web app, and choose either [Flutter](apps/mo
 
 <table>
   <tr>
-    <td width="76%" align="center">
-      <img src="docs/assets/readme/web-overview.webp" alt="Customer web overview showing credits, subscription status, and linked sign-in methods" width="100%">
+    <td width="64%" align="center">
+      <img src="docs/assets/readme/web-overview.webp" alt="Customer web dashboard showing credit balance, subscription status, quick actions, and sign-in methods" width="100%">
     </td>
-    <td width="24%" align="center">
-      <img src="docs/assets/readme/mobile-home.webp" alt="Mobile home offering shortcuts for chat, subscriptions, and the store" width="100%">
+    <td width="18%" align="center">
+      <img src="docs/assets/readme/mobile-home.webp" alt="Flutter home screen with shortcuts to chat, subscriptions, and the store" width="100%">
+    </td>
+    <td width="18%" align="center">
+      <img src="docs/assets/readme/react-native-home.webp" alt="React Native home screen with shortcuts to chat, subscriptions, and the store" width="100%">
     </td>
   </tr>
   <tr>
     <td align="center"><sub>Web app – account overview</sub></td>
     <td align="center"><sub>Flutter app – home page</sub></td>
+    <td align="center"><sub>React Native app – home page</sub></td>
   </tr>
 </table>
 

@@ -7,131 +7,141 @@ class AppTheme {
   // ==========================================================================
 
   // Primary colors - Main brand colors used throughout the app
-  static const Color primaryColor = Color(
-    0xFF6750A4,
-  ); // Main primary color (Material 3 default)
+  static const Color primaryColor = Color(0xFF225740); // Main primary color
   static const Color onPrimaryColor = Color(
     0xFFFFFFFF,
   ); // Text/icons on primary color
   static const Color primaryContainerColor = Color(
-    0xFFEADFFF,
+    0xFFE0EDDF,
   ); // Container using primary color
   static const Color onPrimaryContainerColor = Color(
-    0xFF21005D,
+    0xFF193B2D,
   ); // Text/icons on primary container
+
+  static const darkPrimaryColor = Color(0xFFB7E2BE);
+  static const darkOnPrimaryColor = Color(0xFF192B20);
+  static const darkPrimaryContainerColor = Color(0xFF2A4534);
+  static const darkOnPrimaryContainerColor = Color(0xFFDBF0DE);
+  static const featureColor = Color(0xFF162D24);
+  static const darkFeatureColor = Color(0xFF213D30);
+  static const onFeatureColor = Color(0xFFF7FAF1);
+  static const featureMutedColor = Color(0xFFBACDC0);
+  static const highlightColor = Color(0xFFD9F58F);
+  static const onHighlightColor = Color(0xFF213520);
+  static const darkWarmColor = Color(0xFF493D28);
 
   // Secondary colors - Supporting colors for accents and highlights
   static const Color secondaryColor = Color(
-    0xFF625B71,
+    0xFF526258,
   ); // Secondary brand color
   static const Color onSecondaryColor = Color(
     0xFFFFFFFF,
   ); // Text/icons on secondary color
   static const Color secondaryContainerColor = Color(
-    0xFFE8DEF8,
+    0xFFEBEEE6,
   ); // Container using secondary color
   static const Color onSecondaryContainerColor = Color(
-    0xFF1D192B,
+    0xFF314238,
   ); // Text/icons on secondary container
 
   // Tertiary colors - Additional accent colors for variety
-  static const Color tertiaryColor = Color(0xFF7D5260); // Tertiary accent color
+  static const Color tertiaryColor = Color(0xFF735B2D); // Tertiary accent color
   static const Color onTertiaryColor = Color(
     0xFFFFFFFF,
   ); // Text/icons on tertiary color
   static const Color tertiaryContainerColor = Color(
-    0xFFFFD8E4,
+    0xFFF4E9D1,
   ); // Container using tertiary color
   static const Color onTertiaryContainerColor = Color(
-    0xFF31111D,
+    0xFF4D3D20,
   ); // Text/icons on tertiary container
 
   // Error colors - Used for error states, warnings, and destructive actions
-  static const Color errorColor = Color(0xFFBA1A1A); // Main error color
+  static const Color errorColor = Color(0xFFA3313A); // Main error color
   static const Color onErrorColor = Color(
     0xFFFFFFFF,
   ); // Text/icons on error color
   static const Color errorContainerColor = Color(
-    0xFFFFDAD6,
+    0xFFF9E5E6,
   ); // Error container background
   static const Color onErrorContainerColor = Color(
-    0xFF410002,
+    0xFF761E27,
   ); // Text/icons on error container
 
   // Surface colors - Background colors for different UI surfaces
   static const Color lightSurfaceColor = Color(
-    0xFFFEF7FF,
+    0xFFFFFFFF,
   ); // Light theme surface background
   static const Color darkSurfaceColor = Color(
-    0xFF141218,
+    0xFF19271F,
   ); // Dark theme surface background
   static const Color lightOnSurfaceColor = Color(
-    0xFF1D1B20,
+    0xFF19251E,
   ); // Text/icons on light surface
   static const Color darkOnSurfaceColor = Color(
-    0xFFE6E0E9,
+    0xFFF1F6EC,
   ); // Text/icons on dark surface
 
   // Surface variant colors - Alternative surface colors for cards, dialogs
   static const Color lightSurfaceVariantColor = Color(
-    0xFFE7E0EC,
+    0xFFEBEEE6,
   ); // Light theme surface variant
   static const Color darkSurfaceVariantColor = Color(
-    0xFF49454F,
+    0xFF25362C,
   ); // Dark theme surface variant
   static const Color lightOnSurfaceVariantColor = Color(
-    0xFF49454F,
+    0xFF526258,
   ); // Text/icons on light surface variant
   static const Color darkOnSurfaceVariantColor = Color(
-    0xFFCAC4D0,
+    0xFFB2C4B7,
   ); // Text/icons on dark surface variant
 
   // Outline colors - Used for borders, dividers, and separators
   static const Color lightOutlineColor = Color(
-    0xFF79747E,
+    0xFF77877B,
   ); // Light theme outline color
   static const Color darkOutlineColor = Color(
-    0xFF938F99,
+    0xFF8EA396,
   ); // Dark theme outline color
   static const Color lightOutlineVariantColor = Color(
-    0xFFCAC4D0,
+    0xFFD7DFD4,
   ); // Light theme outline variant
   static const Color darkOutlineVariantColor = Color(
-    0xFF49454F,
+    0xFF35483D,
   ); // Dark theme outline variant
 
   // Background colors - Main app background colors
   static const Color lightBackgroundColor = Color(
-    0xFFFEF7FF,
+    0xFFF4F4ED,
   ); // Light theme background
   static const Color darkBackgroundColor = Color(
-    0xFF141218,
+    0xFF111A15,
   ); // Dark theme background
   static const Color lightOnBackgroundColor = Color(
-    0xFF1D1B20,
+    0xFF19251E,
   ); // Text/icons on light background
   static const Color darkOnBackgroundColor = Color(
-    0xFFE6E0E9,
+    0xFFF1F6EC,
   ); // Text/icons on dark background
 
   // Inverse colors - Used for high contrast elements like snackbars
   static const Color lightInverseSurfaceColor = Color(
-    0xFF322F35,
+    0xFF162D24,
   ); // Light theme inverse surface
   static const Color darkInverseSurfaceColor = Color(
-    0xFFE6E0E9,
+    0xFFE0EDDF,
   ); // Dark theme inverse surface
   static const Color lightOnInverseSurfaceColor = Color(
-    0xFFF5EFF7,
+    0xFFF7FAF1,
   ); // Text on light inverse surface
   static const Color darkOnInverseSurfaceColor = Color(
-    0xFF1D1B20,
+    0xFF19251E,
   ); // Text on dark inverse surface
   static const Color lightInversePrimaryColor = Color(
-    0xFFD0BCFF,
+    0xFFB7E2BE,
   ); // Primary color on inverse surface
   static const Color darkInversePrimaryColor = Color(
-    0xFF6750A4,
+    0xFF225740,
   ); // Primary color on inverse surface
 
   // Shadow and overlay colors
@@ -139,7 +149,7 @@ class AppTheme {
     0xFF000000,
   ); // Shadow color for elevation
   static const Color surfaceTintColor = Color(
-    0xFF6750A4,
+    0xFF225740,
   ); // Tint color for elevated surfaces
 
   // ==========================================================================
@@ -149,79 +159,70 @@ class AppTheme {
   static const TextTheme lightTextTheme = TextTheme(
     // Display styles - Largest text, used for hero content
     displayLarge: TextStyle(
-      // Largest display text (57sp)
-      fontSize: 57,
-      fontWeight: FontWeight.w400,
-      letterSpacing: -0.25,
-      height: 1.12,
+      fontSize: 48,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -1.9,
+      height: 1.08,
       color: lightOnSurfaceColor,
     ),
     displayMedium: TextStyle(
-      // Medium display text (45sp)
-      fontSize: 45,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0,
-      height: 1.16,
+      fontSize: 40,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -1.65,
+      height: 1.12,
       color: lightOnSurfaceColor,
     ),
     displaySmall: TextStyle(
-      // Small display text (36sp)
-      fontSize: 36,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0,
-      height: 1.22,
+      fontSize: 34,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -1.4,
+      height: 1.16,
       color: lightOnSurfaceColor,
     ),
 
     // Headline styles - High-emphasis text, shorter than display
     headlineLarge: TextStyle(
-      // Large headline (32sp)
       fontSize: 32,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0,
-      height: 1.25,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -1.25,
+      height: 1.18,
       color: lightOnSurfaceColor,
     ),
     headlineMedium: TextStyle(
-      // Medium headline (28sp)
       fontSize: 28,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0,
-      height: 1.29,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.75,
+      height: 1.2,
       color: lightOnSurfaceColor,
     ),
     headlineSmall: TextStyle(
-      // Small headline (24sp)
       fontSize: 24,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0,
-      height: 1.33,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.6,
+      height: 1.25,
       color: lightOnSurfaceColor,
     ),
 
     // Title styles - Medium-emphasis text, shorter than headline
     titleLarge: TextStyle(
-      // Large title (22sp)
       fontSize: 22,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0,
-      height: 1.27,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.45,
+      height: 1.25,
       color: lightOnSurfaceColor,
     ),
     titleMedium: TextStyle(
-      // Medium title (16sp) - Used for card titles
       fontSize: 16,
-      fontWeight: FontWeight.w500,
-      letterSpacing: 0.15,
-      height: 1.50,
+      fontWeight: FontWeight.w600,
+      letterSpacing: 0,
+      height: 1.38,
       color: lightOnSurfaceColor,
     ),
     titleSmall: TextStyle(
-      // Small title (14sp) - Used for list item titles
       fontSize: 14,
-      fontWeight: FontWeight.w500,
-      letterSpacing: 0.1,
-      height: 1.43,
+      fontWeight: FontWeight.w600,
+      letterSpacing: 0,
+      height: 1.38,
       color: lightOnSurfaceColor,
     ),
 
@@ -281,79 +282,70 @@ class AppTheme {
   static const TextTheme darkTextTheme = TextTheme(
     // Display styles - Largest text, used for hero content
     displayLarge: TextStyle(
-      // Largest display text (57sp)
-      fontSize: 57,
-      fontWeight: FontWeight.w400,
-      letterSpacing: -0.25,
-      height: 1.12,
+      fontSize: 48,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -1.9,
+      height: 1.08,
       color: darkOnSurfaceColor,
     ),
     displayMedium: TextStyle(
-      // Medium display text (45sp)
-      fontSize: 45,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0,
-      height: 1.16,
+      fontSize: 40,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -1.65,
+      height: 1.12,
       color: darkOnSurfaceColor,
     ),
     displaySmall: TextStyle(
-      // Small display text (36sp)
-      fontSize: 36,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0,
-      height: 1.22,
+      fontSize: 34,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -1.4,
+      height: 1.16,
       color: darkOnSurfaceColor,
     ),
 
     // Headline styles - High-emphasis text, shorter than display
     headlineLarge: TextStyle(
-      // Large headline (32sp)
       fontSize: 32,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0,
-      height: 1.25,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -1.25,
+      height: 1.18,
       color: darkOnSurfaceColor,
     ),
     headlineMedium: TextStyle(
-      // Medium headline (28sp)
       fontSize: 28,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0,
-      height: 1.29,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.75,
+      height: 1.2,
       color: darkOnSurfaceColor,
     ),
     headlineSmall: TextStyle(
-      // Small headline (24sp)
       fontSize: 24,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0,
-      height: 1.33,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.6,
+      height: 1.25,
       color: darkOnSurfaceColor,
     ),
 
     // Title styles - Medium-emphasis text, shorter than headline
     titleLarge: TextStyle(
-      // Large title (22sp)
       fontSize: 22,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0,
-      height: 1.27,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.45,
+      height: 1.25,
       color: darkOnSurfaceColor,
     ),
     titleMedium: TextStyle(
-      // Medium title (16sp) - Used for card titles
       fontSize: 16,
-      fontWeight: FontWeight.w500,
-      letterSpacing: 0.15,
-      height: 1.50,
+      fontWeight: FontWeight.w600,
+      letterSpacing: 0,
+      height: 1.38,
       color: darkOnSurfaceColor,
     ),
     titleSmall: TextStyle(
-      // Small title (14sp) - Used for list item titles
       fontSize: 14,
-      fontWeight: FontWeight.w500,
-      letterSpacing: 0.1,
-      height: 1.43,
+      fontWeight: FontWeight.w600,
+      letterSpacing: 0,
+      height: 1.38,
       color: darkOnSurfaceColor,
     ),
 
@@ -421,23 +413,23 @@ class AppTheme {
     // Color scheme - All colors for dark theme
     colorScheme: const ColorScheme.dark(
       // Primary colors
-      primary: primaryColor, // Main primary color
-      onPrimary: onPrimaryColor, // Text/icons on primary
-      primaryContainer: primaryContainerColor, // Primary container background
+      primary: darkPrimaryColor, // Main primary color
+      onPrimary: darkOnPrimaryColor, // Text/icons on primary
+      primaryContainer:
+          darkPrimaryContainerColor, // Primary container background
       onPrimaryContainer:
-          onPrimaryContainerColor, // Text/icons on primary container
+          darkOnPrimaryContainerColor, // Text/icons on primary container
       // Secondary colors
-      secondary: secondaryColor, // Secondary accent color
-      onSecondary: onSecondaryColor, // Text/icons on secondary
+      secondary: darkOnSurfaceVariantColor, // Secondary accent color
+      onSecondary: darkBackgroundColor, // Text/icons on secondary
       secondaryContainer:
-          secondaryContainerColor, // Secondary container background
+          darkSurfaceVariantColor, // Secondary container background
       onSecondaryContainer:
-          onSecondaryContainerColor, // Text/icons on secondary container
+          darkOnSurfaceColor, // Text/icons on secondary container
       // Tertiary colors
       tertiary: tertiaryColor, // Tertiary accent color
       onTertiary: onTertiaryColor, // Text/icons on tertiary
-      tertiaryContainer:
-          tertiaryContainerColor, // Tertiary container background
+      tertiaryContainer: darkWarmColor, // Tertiary container background
       onTertiaryContainer:
           onTertiaryContainerColor, // Text/icons on tertiary container
       // Error colors
@@ -471,16 +463,16 @@ class AppTheme {
         darkBackgroundColor, // Background color for Scaffold
     // App bar styling
     appBarTheme: const AppBarTheme(
-      backgroundColor: darkSurfaceColor, // App bar background color
+      backgroundColor: darkBackgroundColor, // App bar background color
       foregroundColor: darkOnSurfaceColor, // App bar text/icon color
       elevation: 0, // App bar elevation (shadow)
       surfaceTintColor: surfaceTintColor, // App bar surface tint
       shadowColor: shadowColor, // App bar shadow color
-      scrolledUnderElevation: 3, // Elevation when scrolled under
+      scrolledUnderElevation: 0, // Preserve the matte bar when scrolled under
       titleTextStyle: TextStyle(
         // App bar title text style
-        fontSize: 22,
-        fontWeight: FontWeight.w400,
+        fontSize: 21,
+        fontWeight: FontWeight.w700,
         color: darkOnSurfaceColor,
       ),
     ),
@@ -492,22 +484,22 @@ class AppTheme {
     elevatedButtonTheme: ElevatedButtonThemeData(
       // Elevated button styling
       style: ElevatedButton.styleFrom(
-        backgroundColor: primaryColor, // Button background color
-        foregroundColor: onPrimaryColor, // Button text/icon color
+        backgroundColor: darkPrimaryColor, // Button background color
+        foregroundColor: darkOnPrimaryColor, // Button text/icon color
         disabledBackgroundColor: darkOnSurfaceColor.withValues(
           alpha: 0.12,
         ), // Disabled background
         disabledForegroundColor: darkOnSurfaceColor.withValues(
           alpha: 0.38,
         ), // Disabled text color
-        elevation: 1, // Button elevation
+        elevation: 0, // Button elevation
         shadowColor: shadowColor, // Button shadow color
         surfaceTintColor: surfaceTintColor, // Button surface tint
         padding: const EdgeInsets.symmetric(
           horizontal: 24,
           vertical: 8,
         ), // Button padding
-        minimumSize: const Size(64, 40), // Minimum button size
+        minimumSize: const Size(64, 48), // Minimum button size
         maximumSize: Size.infinite, // Maximum button size
         shape: RoundedRectangleBorder(
           // Button shape
@@ -525,13 +517,13 @@ class AppTheme {
     filledButtonTheme: FilledButtonThemeData(
       // Filled button styling
       style: FilledButton.styleFrom(
-        backgroundColor: primaryColor, // Button background
-        foregroundColor: onPrimaryColor, // Button text color
+        backgroundColor: darkPrimaryColor, // Button background
+        foregroundColor: darkOnPrimaryColor, // Button text color
         disabledBackgroundColor: darkOnSurfaceColor.withValues(alpha: 0.12),
         disabledForegroundColor: darkOnSurfaceColor.withValues(alpha: 0.38),
         elevation: 0, // No elevation for filled buttons
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-        minimumSize: const Size(64, 40),
+        minimumSize: const Size(64, 48),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
     ),
@@ -539,14 +531,14 @@ class AppTheme {
     outlinedButtonTheme: OutlinedButtonThemeData(
       // Outlined button styling
       style: OutlinedButton.styleFrom(
-        foregroundColor: primaryColor, // Button text color
+        foregroundColor: darkPrimaryColor, // Button text color
         disabledForegroundColor: darkOnSurfaceColor.withValues(alpha: 0.38),
         side: const BorderSide(
           color: darkOutlineColor,
           width: 1,
         ), // Button border
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-        minimumSize: const Size(64, 40),
+        minimumSize: const Size(64, 48),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
     ),
@@ -554,10 +546,10 @@ class AppTheme {
     textButtonTheme: TextButtonThemeData(
       // Text button styling
       style: TextButton.styleFrom(
-        foregroundColor: primaryColor, // Button text color
+        foregroundColor: darkPrimaryColor, // Button text color
         disabledForegroundColor: darkOnSurfaceColor.withValues(alpha: 0.38),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        minimumSize: const Size(64, 40),
+        minimumSize: const Size(64, 48),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
     ),
@@ -575,8 +567,8 @@ class AppTheme {
 
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
       // FAB styling
-      backgroundColor: primaryContainerColor, // FAB background color
-      foregroundColor: onPrimaryContainerColor, // FAB icon color
+      backgroundColor: darkPrimaryContainerColor, // FAB background color
+      foregroundColor: darkOnPrimaryContainerColor, // FAB icon color
       elevation: 6, // FAB elevation
       highlightElevation: 12, // FAB elevation when pressed
       shape: RoundedRectangleBorder(
@@ -592,32 +584,32 @@ class AppTheme {
       // Border styles
       border: OutlineInputBorder(
         // Default border
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: darkOutlineColor, width: 1),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(color: darkOutlineVariantColor, width: 1),
       ),
       enabledBorder: OutlineInputBorder(
         // Enabled state border
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: darkOutlineColor, width: 1),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(color: darkOutlineVariantColor, width: 1),
       ),
       focusedBorder: OutlineInputBorder(
         // Focused state border
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: primaryColor, width: 2),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(color: darkPrimaryColor, width: 2),
       ),
       errorBorder: OutlineInputBorder(
         // Error state border
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: errorColor, width: 1),
       ),
       focusedErrorBorder: OutlineInputBorder(
         // Focused error state border
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: errorColor, width: 2),
       ),
       disabledBorder: OutlineInputBorder(
         // Disabled state border
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide(
           color: darkOnSurfaceColor.withValues(alpha: 0.12),
           width: 1,
@@ -647,13 +639,13 @@ class AppTheme {
     // Card styling
     cardTheme: CardThemeData(
       color: darkSurfaceColor, // Card background color
-      surfaceTintColor: surfaceTintColor, // Card surface tint
+      surfaceTintColor: Colors.transparent, // Cards use the base surface color
       shadowColor: shadowColor, // Card shadow color
-      elevation: 1, // Card elevation
+      elevation: 0, // Card elevation
       margin: const EdgeInsets.all(4), // Card margin
       shape: RoundedRectangleBorder(
         // Card shape
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(24),
       ),
     ),
 
@@ -714,13 +706,13 @@ class AppTheme {
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith<Color>((states) {
         if (states.contains(WidgetState.selected)) {
-          return onPrimaryColor; // Selected thumb color
+          return darkOnPrimaryColor; // Selected thumb color
         }
         return darkOutlineColor; // Unselected thumb color
       }),
       trackColor: WidgetStateProperty.resolveWith<Color>((states) {
         if (states.contains(WidgetState.selected)) {
-          return primaryColor; // Selected track color
+          return darkPrimaryColor; // Selected track color
         }
         return darkSurfaceVariantColor; // Unselected track color
       }),
@@ -730,11 +722,13 @@ class AppTheme {
     checkboxTheme: CheckboxThemeData(
       fillColor: WidgetStateProperty.resolveWith<Color>((states) {
         if (states.contains(WidgetState.selected)) {
-          return primaryColor; // Selected checkbox color
+          return darkPrimaryColor; // Selected checkbox color
         }
         return Colors.transparent; // Unselected checkbox color
       }),
-      checkColor: WidgetStateProperty.all(onPrimaryColor), // Checkmark color
+      checkColor: WidgetStateProperty.all(
+        darkOnPrimaryColor,
+      ), // Checkmark color
       side: const BorderSide(
         color: darkOutlineColor,
         width: 2,
@@ -749,7 +743,7 @@ class AppTheme {
     radioTheme: RadioThemeData(
       fillColor: WidgetStateProperty.resolveWith<Color>((states) {
         if (states.contains(WidgetState.selected)) {
-          return primaryColor; // Selected radio color
+          return darkPrimaryColor; // Selected radio color
         }
         return darkOutlineColor; // Unselected radio color
       }),
@@ -757,14 +751,16 @@ class AppTheme {
 
     // Slider styling
     sliderTheme: SliderThemeData(
-      activeTrackColor: primaryColor, // Active track color
+      activeTrackColor: darkPrimaryColor, // Active track color
       inactiveTrackColor: darkSurfaceVariantColor, // Inactive track color
-      thumbColor: primaryColor, // Thumb color
-      overlayColor: primaryColor.withValues(alpha: 0.12), // Thumb overlay color
-      valueIndicatorColor: primaryColor, // Value indicator background
+      thumbColor: darkPrimaryColor, // Thumb color
+      overlayColor: darkPrimaryColor.withValues(
+        alpha: 0.12,
+      ), // Thumb overlay color
+      valueIndicatorColor: darkPrimaryColor, // Value indicator background
       valueIndicatorTextStyle: const TextStyle(
         // Value indicator text style
-        color: onPrimaryColor,
+        color: darkOnPrimaryColor,
         fontSize: 14,
         fontWeight: FontWeight.w500,
       ),
@@ -772,7 +768,7 @@ class AppTheme {
 
     // Progress indicator styling
     progressIndicatorTheme: const ProgressIndicatorThemeData(
-      color: primaryColor, // Progress indicator color
+      color: darkPrimaryColor, // Progress indicator color
       linearTrackColor: darkSurfaceVariantColor, // Linear progress track color
       circularTrackColor:
           darkSurfaceVariantColor, // Circular progress track color
@@ -781,7 +777,7 @@ class AppTheme {
     // List tile styling
     listTileTheme: const ListTileThemeData(
       tileColor: Colors.transparent, // List tile background
-      selectedTileColor: primaryContainerColor, // Selected tile background
+      selectedTileColor: darkPrimaryContainerColor, // Selected tile background
       iconColor: darkOnSurfaceVariantColor, // List tile icon color
       textColor: darkOnSurfaceColor, // List tile text color
       titleTextStyle: TextStyle(
@@ -879,16 +875,16 @@ class AppTheme {
         lightBackgroundColor, // Background color for Scaffold
     // App bar styling
     appBarTheme: const AppBarTheme(
-      backgroundColor: lightSurfaceColor, // App bar background color
+      backgroundColor: lightBackgroundColor, // App bar background color
       foregroundColor: lightOnSurfaceColor, // App bar text/icon color
       elevation: 0, // App bar elevation (shadow)
       surfaceTintColor: surfaceTintColor, // App bar surface tint
       shadowColor: shadowColor, // App bar shadow color
-      scrolledUnderElevation: 3, // Elevation when scrolled under
+      scrolledUnderElevation: 0, // Preserve the matte bar when scrolled under
       titleTextStyle: TextStyle(
         // App bar title text style
-        fontSize: 22,
-        fontWeight: FontWeight.w400,
+        fontSize: 21,
+        fontWeight: FontWeight.w700,
         color: lightOnSurfaceColor,
       ),
     ),
@@ -908,14 +904,14 @@ class AppTheme {
         disabledForegroundColor: lightOnSurfaceColor.withValues(
           alpha: 0.38,
         ), // Disabled text color
-        elevation: 1, // Button elevation
+        elevation: 0, // Button elevation
         shadowColor: shadowColor, // Button shadow color
         surfaceTintColor: surfaceTintColor, // Button surface tint
         padding: const EdgeInsets.symmetric(
           horizontal: 24,
           vertical: 8,
         ), // Button padding
-        minimumSize: const Size(64, 40), // Minimum button size
+        minimumSize: const Size(64, 48), // Minimum button size
         maximumSize: Size.infinite, // Maximum button size
         shape: RoundedRectangleBorder(
           // Button shape
@@ -939,7 +935,7 @@ class AppTheme {
         disabledForegroundColor: lightOnSurfaceColor.withValues(alpha: 0.38),
         elevation: 0, // No elevation for filled buttons
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-        minimumSize: const Size(64, 40),
+        minimumSize: const Size(64, 48),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
     ),
@@ -954,7 +950,7 @@ class AppTheme {
           width: 1,
         ), // Button border
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-        minimumSize: const Size(64, 40),
+        minimumSize: const Size(64, 48),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
     ),
@@ -965,7 +961,7 @@ class AppTheme {
         foregroundColor: primaryColor, // Button text color
         disabledForegroundColor: lightOnSurfaceColor.withValues(alpha: 0.38),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        minimumSize: const Size(64, 40),
+        minimumSize: const Size(64, 48),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
     ),
@@ -1000,32 +996,32 @@ class AppTheme {
       // Border styles
       border: OutlineInputBorder(
         // Default border
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: lightOutlineColor, width: 1),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(color: lightOutlineVariantColor, width: 1),
       ),
       enabledBorder: OutlineInputBorder(
         // Enabled state border
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: lightOutlineColor, width: 1),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(color: lightOutlineVariantColor, width: 1),
       ),
       focusedBorder: OutlineInputBorder(
         // Focused state border
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: primaryColor, width: 2),
       ),
       errorBorder: OutlineInputBorder(
         // Error state border
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: errorColor, width: 1),
       ),
       focusedErrorBorder: OutlineInputBorder(
         // Focused error state border
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: errorColor, width: 2),
       ),
       disabledBorder: OutlineInputBorder(
         // Disabled state border
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide(
           color: lightOnSurfaceColor.withValues(alpha: 0.12),
           width: 1,
@@ -1055,13 +1051,13 @@ class AppTheme {
     // Card styling
     cardTheme: CardThemeData(
       color: lightSurfaceColor, // Card background color
-      surfaceTintColor: surfaceTintColor, // Card surface tint
+      surfaceTintColor: Colors.transparent, // Cards use the base surface color
       shadowColor: shadowColor, // Card shadow color
-      elevation: 1, // Card elevation
+      elevation: 0, // Card elevation
       margin: const EdgeInsets.all(4), // Card margin
       shape: RoundedRectangleBorder(
         // Card shape
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(24),
       ),
     ),
 

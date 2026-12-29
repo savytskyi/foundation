@@ -194,6 +194,7 @@ export function AuthPage({ initialMode: mode = 'signin' }: AuthPageProps) {
   return (
     <main className="auth-shell">
       <section className="auth-hero">
+        <div className="auth-illustration" aria-hidden="true"><span /><span /><span /></div>
         <h1>{appEnv.appName}</h1>
         <p>Sign in to manage your account, your plan and your purchases.</p>
       </section>

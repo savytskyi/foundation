@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app/config/theme.dart';
 import 'package:flutter_app/utils/navigation.dart';
+import 'package:flutter_app/widgets/common/foundation_panel.dart';
 import 'package:flutter_app/blocs/store/store_state.dart';
 import 'package:flutter_app/models/product_model.dart';
 
@@ -39,78 +41,60 @@ class StoreLoadedWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // User Stats Card
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    children: [
+              FoundationPanel(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.account_balance_wallet_outlined,
+                          color: AppTheme.highlightColor,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            'Credits',
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              color: AppTheme.featureMutedColor,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${state.userCredits} available',
+                      style: theme.textTheme.headlineLarge?.copyWith(
+                        color: AppTheme.onFeatureColor,
+                      ),
+                    ),
+                    if (state.hasPremiumPack) ...[
+                      const SizedBox(height: 12),
                       Row(
                         children: [
-                          Icon(
-                            Icons.monetization_on,
-                            color: theme.colorScheme.primary,
-                            size: 32,
+                          const Icon(
+                            Icons.check_circle_outline,
+                            size: 17,
+                            color: AppTheme.highlightColor,
                           ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Credits',
-                                  style: theme.textTheme.titleMedium,
-                                ),
-                                Text(
-                                  '${state.userCredits} available',
-                                  style: theme.textTheme.bodyLarge?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: theme.colorScheme.primary,
-                                  ),
-                                ),
-                              ],
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              'Premium Pack Active',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: AppTheme.onFeatureColor,
+                              ),
                             ),
                           ),
                         ],
                       ),
-                      if (state.hasPremiumPack) ...[
-                        const SizedBox(height: 12),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.primaryContainer,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.star,
-                                size: 16,
-                                color: theme.colorScheme.onPrimaryContainer,
-                              ),
-                              const SizedBox(width: 4),
-                              Flexible(
-                                child: Text(
-                                  'Premium Pack Active',
-                                  style: theme.textTheme.labelSmall?.copyWith(
-                                    color: theme.colorScheme.onPrimaryContainer,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
                     ],
-                  ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 20),
               // Products Section
               Text(
                 'Available Products',
@@ -189,6 +173,9 @@ class _ProductCard extends StatelessWidget {
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
+      color: product.isConsumable
+          ? theme.colorScheme.surface
+          : theme.colorScheme.tertiaryContainer,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

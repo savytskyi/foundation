@@ -107,10 +107,13 @@ export function SettingsScreen() {
   const nav = useNavigation<AppNavigation>();
   const { user } = useSession();
   const logout = useLogout();
+  const theme = useTheme();
   return (
     <Page>
       {user && (
-        <Card>
+        <Card
+          style={{ backgroundColor: theme.accent, borderColor: theme.accent }}
+        >
           <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
             <Avatar person={user} />
             <View style={{ flex: 1 }}>
@@ -118,19 +121,29 @@ export function SettingsScreen() {
               <Copy tone="muted">{user.email ?? user.phoneNumber}</Copy>
             </View>
           </View>
-          <Row title="View profile" onPress={() => nav.navigate("Profile")} />
+          <Row
+            title="View profile"
+            icon="person-outline"
+            onPress={() => nav.navigate("Profile")}
+          />
         </Card>
       )}
       <Card>
         <Copy size="headline">Account</Copy>
-        <Row title="Edit profile" onPress={() => nav.navigate("EditProfile")} />
+        <Row
+          title="Edit profile"
+          icon="create-outline"
+          onPress={() => nav.navigate("EditProfile")}
+        />
         <Row
           title="Privacy settings"
+          icon="shield-checkmark-outline"
           onPress={() => nav.navigate("PrivacyPolicy")}
         />
         {privacyAvailable && (
           <Row
             title="Privacy choices"
+            icon="options-outline"
             onPress={() => nav.navigate("PrivacyChoices")}
           />
         )}
@@ -139,26 +152,42 @@ export function SettingsScreen() {
         <Copy size="headline">Help</Copy>
         <Row
           title="Frequently asked questions"
+          icon="help-circle-outline"
           onPress={() => nav.navigate("FAQ")}
         />
-        <Row title="Contact support" onPress={() => nav.navigate("Support")} />
-        <Row title="Report a bug" onPress={() => nav.navigate("BugReport")} />
+        <Row
+          title="Contact support"
+          icon="chatbubble-ellipses-outline"
+          onPress={() => nav.navigate("Support")}
+        />
+        <Row
+          title="Report a bug"
+          icon="bug-outline"
+          onPress={() => nav.navigate("BugReport")}
+        />
       </Card>
       <Card>
         <Copy size="headline">Legal</Copy>
-        <Row title="Terms of service" onPress={() => nav.navigate("Terms")} />
+        <Row
+          title="Terms of service"
+          icon="document-text-outline"
+          onPress={() => nav.navigate("Terms")}
+        />
         <Row
           title="Privacy policy"
+          icon="lock-closed-outline"
           onPress={() => nav.navigate("PrivacyPolicy")}
         />
       </Card>
       <Card>
         <Row
           title={logout.busy ? "Logging out…" : "Log out"}
+          icon="log-out-outline"
           onPress={logout.busy ? undefined : logout.confirm}
         />
         <Row
           title="Delete account"
+          icon="trash-outline"
           danger
           onPress={() => nav.navigate("DeleteAccount")}
         />
@@ -186,6 +215,7 @@ function localBirthday(value?: string | null) {
 
 export function ProfileScreen() {
   const nav = useNavigation<AppNavigation>();
+  const theme = useTheme();
   const { client, generation, user } = useSession();
   const profile = useQuery({
     queryKey: ["account", generation, "profile"],
@@ -205,17 +235,27 @@ export function ProfileScreen() {
     );
   return (
     <Page>
-      <Card>
-        <Avatar person={user} size={80} />
+      <Card
+        style={{ backgroundColor: theme.accent, borderColor: theme.accent }}
+      >
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+          <Avatar person={user} size={66} />
+          <View style={{ flex: 1 }}>
+            <Copy size="title">{user.name}</Copy>
+          </View>
+        </View>
         <Button
           label="Edit profile photo"
+          icon="camera-outline"
           kind="text"
           onPress={() => nav.navigate("EditProfile")}
         />
-        <Copy size="title">{user.name}</Copy>
+      </Card>
+      <Card>
         {user.email && (
           <Row
             title={user.email}
+            icon="mail-outline"
             detail={user.emailVerified ? "Verified email" : "Verify email"}
             onPress={
               user.emailVerified
@@ -227,17 +267,21 @@ export function ProfileScreen() {
         {user.email && (
           <Row
             title="Email verified"
+            icon="shield-checkmark-outline"
             detail={user.emailVerified ? "Yes" : "No"}
           />
         )}
         {user.emailVerified && user.emailVerifiedAt && (
           <Row
             title="Verified on"
+            icon="calendar-outline"
             detail={new Date(user.emailVerifiedAt).toLocaleString()}
           />
         )}
         {user.phoneNumber && <Row title="Phone" detail={user.phoneNumber} />}
-        {user.bio ? <Row title="Bio" detail={user.bio} /> : null}
+        {user.bio ? (
+          <Row title="Bio" icon="document-text-outline" detail={user.bio} />
+        ) : null}
         {user.birthdate && (
           <Row
             title="Birthday"
@@ -346,9 +390,10 @@ function EditProfileForm({ initial }: { initial: User }) {
     <Page form>
       <Copy size="title">Edit profile</Copy>
       <Card>
-        <Avatar person={user ?? initial} size={80} />
+        <Avatar person={user ?? initial} size={64} />
         <Button
           label="Change photo"
+          icon="camera-outline"
           kind="secondary"
           busy={photo.busy}
           disabled={save.busy}

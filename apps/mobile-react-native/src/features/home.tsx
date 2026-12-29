@@ -1,6 +1,13 @@
 import { useNavigation } from "@react-navigation/native";
 import { useState } from "react";
-import { Alert, Switch, View } from "react-native";
+import {
+  Alert,
+  Pressable,
+  StyleSheet,
+  Switch,
+  View,
+  useWindowDimensions,
+} from "react-native";
 import { api } from "../api/operations";
 import { config } from "../config";
 import type { AppNavigation } from "../navigation/types";
@@ -12,53 +19,149 @@ import {
   Copy,
   Dialog,
   Failure,
+  FeaturePanel,
   Field,
   Loading,
   Page,
   Row,
 } from "../ui/components";
+import { Icon, type IconName } from "../ui/icon";
 import { useTheme } from "../ui/theme";
 import { useAction } from "../ui/use-action";
+
+function HomeTile({
+  title,
+  detail,
+  icon,
+  onPress,
+  warm,
+}: {
+  title: string;
+  detail: string;
+  icon: IconName;
+  onPress: () => void;
+  warm?: boolean;
+}) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={title + ", " + detail}
+      onPress={onPress}
+      style={({ pressed }) => [
+        homeStyles.tile,
+        {
+          backgroundColor: warm ? theme.accentWarm : theme.surface,
+          borderColor: theme.border,
+          opacity: pressed ? 0.76 : 1,
+        },
+      ]}
+    >
+      <View style={homeStyles.tileTop}>
+        <View
+          style={[
+            homeStyles.tileIcon,
+            { backgroundColor: warm ? theme.surface : theme.accent },
+          ]}
+        >
+          <Icon name={icon} color={theme.primary} />
+        </View>
+        <Icon name="arrow-forward-outline" color={theme.muted} size={17} />
+      </View>
+      <View style={{ gap: 4 }}>
+        <Copy size="headline">{title}</Copy>
+        <Copy tone="muted" size="small">
+          {detail}
+        </Copy>
+      </View>
+    </Pressable>
+  );
+}
 
 export function HomeScreen() {
   const { user } = useSession();
   const nav = useNavigation<AppNavigation>();
+  const theme = useTheme();
+  const { width, fontScale } = useWindowDimensions();
+  const columns = width >= 390 && fontScale <= 1.25;
+
   return (
     <Page>
-      <Copy size="title">
-        {user?.name ? "Welcome, " + user.name : "Welcome"}
-      </Copy>
-      <Copy tone="muted">Your account and services in one place.</Copy>
+      <FeaturePanel style={homeStyles.hero}>
+        <View
+          style={[homeStyles.heroIcon, { backgroundColor: theme.highlight }]}
+        >
+          <Icon name="layers-outline" color={theme.onHighlight} size={24} />
+        </View>
+        <Copy size="title" tone="onFeature">
+          {user?.name ? "Welcome, " + user.name : "Welcome"}
+        </Copy>
+        <Copy tone="featureMuted" size="small">
+          Your account and services in one place.
+        </Copy>
+      </FeaturePanel>
       {config.chat && (
-        <Card>
-          <Row
-            title="Chat"
-            detail="Open your conversation"
-            onPress={() => nav.navigate("Chat")}
-          />
-        </Card>
+        <HomeTile
+          title="Chat"
+          detail="Open your conversation"
+          icon="chatbubble-ellipses-outline"
+          onPress={() => nav.navigate("Chat")}
+        />
       )}
       {config.billing && (
-        <>
-          <Card>
-            <Row
-              title="Subscriptions"
-              detail="View your plan and subscription options"
-              onPress={() => nav.navigate("Subscriptions")}
-            />
-          </Card>
-          <Card>
-            <Row
-              title="Store"
-              detail="Browse products, credits and premium access"
-              onPress={() => nav.navigate("Store")}
-            />
-          </Card>
-        </>
+        <View style={columns ? homeStyles.tileRow : homeStyles.tileStack}>
+          <HomeTile
+            title="Subscriptions"
+            detail="View your plan and subscription options"
+            icon="layers-outline"
+            onPress={() => nav.navigate("Subscriptions")}
+          />
+          <HomeTile
+            title="Store"
+            detail="Browse products, credits and premium access"
+            icon="bag-handle-outline"
+            warm
+            onPress={() => nav.navigate("Store")}
+          />
+        </View>
       )}
     </Page>
   );
 }
+
+const homeStyles = StyleSheet.create({
+  hero: { paddingTop: 24, paddingBottom: 24, gap: 9 },
+  heroIcon: {
+    width: 45,
+    height: 45,
+    borderRadius: 15,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 6,
+  },
+  tile: {
+    flex: 1,
+    borderRadius: 24,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: 16,
+    gap: 12,
+  },
+  tileTop: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  tileIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  tileRow: { flexDirection: "row", gap: 12 },
+  tileStack: { gap: 12 },
+});
 
 export function ActionsScreen() {
   const { client, generation } = useSession();
