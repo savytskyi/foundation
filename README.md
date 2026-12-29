@@ -2,15 +2,13 @@
 
 **The parts almost every SaaS needs, wired together so you can get to the part that makes yours different.**
 
-[v0.1.0](CHANGELOG.md#v010) · [MIT License](LICENSE) · [API checks](.github/workflows/api.yml) · [Web checks](.github/workflows/web.yml)
-
 [![Flutter CI](https://github.com/savytskyi/foundation/actions/workflows/mobile.yml/badge.svg?branch=main)](.github/workflows/mobile.yml)
 [![React Native CI](https://github.com/savytskyi/foundation/actions/workflows/mobile-react-native.yml/badge.svg?branch=main)](.github/workflows/mobile-react-native.yml)
 
 [![Flutter and Dart](docs/assets/readme/badge-flutter.svg)](apps/mobile/README.md)
 [![React Native and Expo](docs/assets/readme/badge-react-native.svg)](apps/mobile-react-native/README.md)
 
-[Features](#whats-included) · [Architecture](#how-it-fits-together) · [Quick start](#run-it-locally) · [Documentation](#documentation)
+[Website](https://foundation.savytskyi.com) · [Features](#whats-included) · [Architecture](#how-it-fits-together) · [Quick start](#run-it-locally) · [Documentation](#documentation) · [v0.1.0](CHANGELOG.md#v010) · [MIT License](LICENSE) · [API checks](.github/workflows/api.yml) · [Web checks](.github/workflows/web.yml)
 
 ![A pixel-art cube assembles into Foundation’s Express API, OpenAPI contract, PostgreSQL and Redis services, web and mobile apps, admin panel, and landing site. Ship ideas. Skip boilerplate.](docs/assets/readme/foundation-isometric.gif)
 

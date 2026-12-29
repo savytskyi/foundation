@@ -1,5 +1,6 @@
 import { billingEnabled } from '../app/billing';
-import { NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../app/AuthProvider';
 import { APP_NAME } from '../branding';
 import { formatAdminRole } from '../utils/adminRoles';
@@ -15,8 +16,20 @@ const navigation = [
 export function AppShell() {
   const { user, logout } = useAuth();
 
+  const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (previousPath.current !== pathname) {
+      previousPath.current = pathname;
+      mainRef.current?.focus();
+    }
+  }, [pathname]);
+
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <aside className="sidebar">
         <div className="sidebar__brand">
           <div className="sidebar__eyebrow">{APP_NAME}</div>
@@ -51,7 +64,7 @@ export function AppShell() {
         </div>
       </aside>
 
-      <main className="content">
+      <main className="content" id="main-content" ref={mainRef} tabIndex={-1}>
         <Outlet />
       </main>
     </div>

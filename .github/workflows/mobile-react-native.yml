@@ -6,6 +6,11 @@ on:
     paths:
       - "apps/mobile-react-native/**"
       - "apps/api/**"
+      - "tests/integration/backend/**"
+      - "tests/integration/lib/config.js"
+      - "tests/integration/scripts/start-backend.mjs"
+      - "tests/integration/package.json"
+      - ".nvmrc"
       - "packages/contracts/**"
       - "package.json"
       - "package-lock.json"
@@ -15,6 +20,11 @@ on:
     paths:
       - "apps/mobile-react-native/**"
       - "apps/api/**"
+      - "tests/integration/backend/**"
+      - "tests/integration/lib/config.js"
+      - "tests/integration/scripts/start-backend.mjs"
+      - "tests/integration/package.json"
+      - ".nvmrc"
       - "packages/contracts/**"
       - "package.json"
       - "package-lock.json"
@@ -39,9 +49,26 @@ jobs:
       - run: npm run lint -w apps/mobile-react-native
       - run: npm run format:check -w apps/mobile-react-native
       - run: npm run typecheck -w apps/mobile-react-native
-      - run: npm run coverage -w apps/mobile-react-native
       - run: npm run test:db
       - run: npm run db:generate -w apps/api
+      - name: Run coverage with the billing fixtures
+        env:
+          FOUNDATION_PARITY_API_URL: http://127.0.0.1:3210
+          FOUNDATION_PARITY_CONTROL_URL: http://127.0.0.1:3211
+        run: |
+          npm run backend -w tests/integration &
+          backend_pid=$!
+          trap 'kill "$backend_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..60}; do
+            kill -0 "$backend_pid"
+            if curl --fail --silent "$FOUNDATION_PARITY_API_URL/health" >/dev/null; then
+              npm run coverage -w apps/mobile-react-native
+              exit
+            fi
+            sleep 2
+          done
+          echo "Billing fixture API did not become ready" >&2
+          exit 1
       - name: Run against the Foundation sandbox
         env:
           FOUNDATION_SANDBOX_URL: http://127.0.0.1:3317
@@ -113,7 +140,7 @@ jobs:
       - name: Compile Android
         if: matrix.platform == 'android'
         run: |
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
           cd android
           ./gradlew --no-daemon :app:assembleRelease
       - name: Compile iOS

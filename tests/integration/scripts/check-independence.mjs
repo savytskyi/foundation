@@ -15,15 +15,35 @@ const PLACEHOLDER = /(^|\.)(example|test|local|localhost|invalid|dev|internal)$|
 const KEYS = ['AIza[0-9A-Za-z_-]{35}', '[0-9]{6,}-[0-9a-z]{20,}\\.apps\\.googleusercontent\\.com', '(sk|rk|pk)_live_[0-9A-Za-z]{8}', 'whsec_[0-9A-Za-z]{24,}', 'phc_[0-9A-Za-z]{30,}', 'AC[0-9a-f]{32}', '-----BEGIN (RSA |EC )?PRIVATE KEY-----\\\\n[A-Za-z0-9+/]{40}', '[a-z0-9]{8,}@o[0-9]+\\.ingest', '[a-z0-9-]+\\.(firebaseapp\\.com|supabase\\.co|firebasestorage\\.app|appspot\\.com)'];
 const SKIP = [':!*package-lock.json', ':!*pubspec.lock', ':!*Podfile.lock'];
 
-const grep = (cwd, pattern, ...extra) => spawnSync('git', ['grep', '-nIoE', ...extra, '-e', pattern, '--', '.', ...SKIP], { cwd, encoding: 'utf8', maxBuffer: 1e8 }).stdout.split('\n').filter(Boolean);
-const problems = [];
-for (const line of grep(config.root, 'https?://[A-Za-z0-9.-]+')) {
-  if (/__tests__|(^|\/)tests?\/|\.test\./.test(line.split(':')[0])) continue; // Invented hosts, never contacted.
-  const host = /https?:\/\/([A-Za-z0-9.-]+)$/.exec(line)?.[1].replace(/\.+$/, '').toLowerCase();
-  if (host && !PLACEHOLDER.test(host) && !PUBLIC.some((name) => host === name || host.endsWith(`.${name}`))) problems.push(line);
+function grep(pattern, ...extra) {
+  const { status, stdout, error } = spawnSync('git', ['grep', '-znIoE', ...extra, '-e', pattern, '--', '.', ...SKIP], {
+    cwd: config.root, encoding: 'utf8', maxBuffer: 1e8,
+  });
+  // Status 1 means no matches. Git's error output may include a private pattern.
+  if (error || (status !== 0 && status !== 1)) {
+    console.error('git grep failed. Check the repository and ECO_PRIVATE_NAMES regular expression.');
+    process.exit(1);
+  }
+  // With -z, paths and line numbers end in NUL, even for paths containing colons or newlines.
+  return Array.from(stdout.matchAll(/([^\0]+)\0(\d+)\0([^\n]*)\n/g), ([, file, line, match]) => ({
+    file, location: `${JSON.stringify(file)}:${line}`, match,
+  }));
 }
-for (const key of KEYS) problems.push(...grep(config.root, key).map((line) => `looks like a key: ${line.slice(0, 90)}`));
-if (process.env.ECO_PRIVATE_NAMES) problems.push(...grep(config.root, process.env.ECO_PRIVATE_NAMES, '-i').map((line) => `private name: ${line}`));
+
+const problems = [];
+for (const { file, location, match } of grep('https?://[A-Za-z0-9.-]+')) {
+  if (/__tests__|(^|\/)tests?\/|\.test\./.test(file)) continue; // Invented hosts, never contacted.
+  const host = match.replace(/^https?:\/\//, '').replace(/\.+$/, '').toLowerCase();
+  if (host && !PLACEHOLDER.test(host) && !PUBLIC.some((name) => host === name || host.endsWith(`.${name}`))) {
+    problems.push(`unexpected host: ${location}`);
+  }
+}
+for (const key of KEYS) {
+  for (const { location } of grep(key)) problems.push(`looks like a key: ${location}`);
+}
+if (process.env.ECO_PRIVATE_NAMES) {
+  for (const { location } of grep(process.env.ECO_PRIVATE_NAMES, '-i')) problems.push(`private name: ${location}`);
+}
 if (problems.length) {
   console.error([...new Set(problems)].join('\n'));
   process.exit(1);

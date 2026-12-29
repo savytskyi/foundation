@@ -26,7 +26,7 @@ For React Native, start the sandbox and follow the [HTTP journey commands](../..
 | Command | What it checks |
 |---|---|
 | `check:contracts` | Contract entries, API error codes and enums, web/admin/Flutter route references and Flutter app links. React Native checks the contract and links in its own suite. |
-| `check:independence` | No private address or key in tracked files. `ECO_PRIVATE_NAMES='name1\|name2'` also looks for own names |
+| `check:independence` | No private address or key in tracked files. `ECO_PRIVATE_NAMES='name1\|name2'` also checks names (case-insensitive extended regular expression). Invalid expressions fail the check. Diagnostics show file and line only |
 | `test:apps` | Browser journeys, see below |
 | `test:mobile` | `apps/mobile/test/ecosystem_test.dart` |
 | `test:production` | Unsafe settings are refused; admin cookie between subdomains; CORS; limits in Redis; clean shutdown; logs |
