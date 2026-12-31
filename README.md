@@ -301,4 +301,6 @@ The public repository starts with a clean Git history and does not contain the h
 
 See the [contribution guide](CONTRIBUTING.md) for the checks to run when changing an app, and the [security policy](SECURITY.md) for reporting a vulnerability.
 
-Foundation is licensed under the [MIT License](LICENSE). Copyright © 2026 mova.io d.o.o. See [third-party notices](THIRD_PARTY_NOTICES.md) and [dependency licenses](docs/THIRD_PARTY.md) for the terms that apply to third-party material.
+You are welcome to use Foundation in commercial SaaS applications, internal tools, startups and client projects, including proprietary ones. You can host and modify it yourself. Keep the copyright and permission notice of the MIT License in copies. [Contributions](CONTRIBUTING.md#contribution-licensing) are accepted under MIT.
+
+Foundation is licensed under the [MIT License](LICENSE). Copyright © 2026 mova.io d.o.o. Original author: Kyrylo Savytskyi. The license does not imply endorsement by [MOVA.IO d.o.o.](https://mova.io) or grant rights to its trademarks. See [third-party notices](THIRD_PARTY_NOTICES.md) and [dependency licenses](docs/THIRD_PARTY.md) for the terms that apply to third-party material.

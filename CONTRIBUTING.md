@@ -27,3 +27,13 @@ Before you open it, run the checks of what you changed:
 - Do not commit `.env` files, keys, real customer data, or pictures and texts that you may not redistribute.
 
 See the [integration test guide](tests/integration/README.md) for production-mode and mobile journeys and the [deployment guide](docs/DEPLOYMENT.md#ci) for CI.
+
+## Contribution licensing
+
+By submitting original work for inclusion in this project, you confirm that you have the necessary rights to submit it and agree to license your contribution under the [MIT License](LICENSE).
+
+You retain ownership of your original contribution.
+
+Anyone, including MOVA.IO d.o.o., may use, modify, distribute, sublicense and incorporate contributions into commercial and proprietary products under the MIT License, including hosted services, unrelated applications and client projects. The applicable copyright and permission notices must be preserved as required by the MIT License.
+
+Identify any third-party material in your contribution and provide its source, applicable license and required notices.
